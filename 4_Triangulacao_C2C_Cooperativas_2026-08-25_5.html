@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Triangulação C2C · Cooperativas Agro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--gold:#F5A800;--goldT:#9A5B00;--wash:#FFF6E0;--wash2:#FFFBF0;--paper:#FFFFFF;
+--soft:#FAFAFB;--page:#F4F5F7;--line:#E5E7EB;--lineS:#D5D8DD;--tx:#1F2328;--tx2:#4B5158;
+--tx3:#5F6670;--danger:#C62828;--rad:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--page);color:var(--tx);font-family:'Segoe UI',-apple-system,Roboto,Arial,sans-serif;
+font-size:14.5px;line-height:1.6}
+.w{max-width:1080px;margin:0 auto;padding:0 22px 64px}
+header.top{background:var(--paper);border-bottom:1px solid var(--line);padding:40px 22px 22px}
+header .in{max-width:1080px;margin:0 auto}
+.eb{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--tx3);margin-bottom:8px}
+h1{font-size:clamp(21px,4vw,29px);line-height:1.2;letter-spacing:-.4px;margin-bottom:5px}
+.dek{color:var(--tx2);font-size:13px;max-width:78ch}
+.kpis{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.kpi b{display:block;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--tx3)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 26px}
+.tab{background:var(--paper);border:1px solid var(--lineS);border-radius:8px;padding:9px 12px;
+min-height:38px;font:inherit;font-size:12.5px;color:var(--tx2);cursor:pointer}
+.tab em{font-style:normal;color:var(--tx3);margin-left:5px;font-size:11px}
+.tab[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#fff}
+.tab[aria-pressed="true"] em{color:#cfd3d8}
+.tab:focus-visible{outline:2px solid var(--goldT);outline-offset:2px}
+.role{color:var(--tx2);font-size:13px}
+.lnk{display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;
+border:1px solid;border-radius:6px;padding:7px 9px;min-height:32px;font-size:11px;font-weight:700}
+.lnk:focus-visible{outline:2px solid var(--goldT);outline-offset:2px}
+.lnk.li{color:#08519C;border-color:#BBD6F5;background:#F2F7FD}
+.lnk.hs{color:#A83E14;border-color:#F5CDBC;background:#FFF5F1}
+.lnk.web{color:#5B4A1F;border-color:#E7D3A6;background:var(--wash)}
+.av{position:relative;width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--wash);
+border:1px solid var(--line);display:block;flex:0 0 auto}
+.av i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;
+font-weight:700;font-size:12px;color:var(--goldT)}
+.tag{display:inline-block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;
+border-radius:5px;padding:1px 5px;margin-left:5px;vertical-align:1px}
+.tag.saiu{background:#FDECEC;color:#9B2020;border:1px solid #F3C9C9}
+.tag.est{background:var(--soft);color:var(--tx3);border:1px solid var(--line)}
+.tag.ok{background:#EDF7EE;color:#1E6B26;border:1px solid #CDE6D0}
+.notes{background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);padding:20px;
+font-size:13px;color:var(--tx2);margin-top:32px}
+.notes h3{font-size:15px;color:var(--tx);margin-bottom:8px}
+.notes li{margin:7px 0 7px 18px}.notes b{color:var(--tx)}
+footer{margin-top:30px;font-size:11.5px;color:var(--tx3);text-align:center;line-height:1.7}
+.sel{display:none;margin:20px 0 24px}
+.sel label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1.1px;
+color:var(--tx3);font-weight:700;margin-bottom:6px}
+.sel select{width:100%;min-height:46px;background:var(--paper);border:1px solid var(--lineS);
+border-radius:9px;padding:11px 12px;font:inherit;font-size:15px;color:var(--tx)}
+@media(max-width:760px){.tabs{display:none}.sel{display:block}}
+@media(pointer:coarse){.tab,.pill{min-height:44px}.lnk{min-height:40px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;background:var(--paper);
+border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 16px}
+.bar .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:1.1px;color:var(--tx3);font-weight:700}
+.pill{background:var(--paper);border:1px solid var(--lineS);border-radius:7px;padding:5px 10px;
+font:inherit;font-size:12px;font-weight:700;color:var(--tx2);cursor:pointer}
+.pill em{font-style:normal;font-weight:400;color:var(--tx3);margin-left:4px}
+.pill[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#fff}
+.pill[aria-pressed="true"] em{color:#cfd3d8}
+.bar .count{margin-left:auto;font-size:12px;color:var(--tx3)}
+.alvo{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);
+border-radius:var(--rad);padding:20px;margin-bottom:20px}
+.alvo.vazio{border-left-color:var(--lineS)}
+.alvo h3{font-size:21px;letter-spacing:-.3px}
+.alvo .role{margin-bottom:10px}
+.links.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.fonte{font-size:12px;color:var(--tx3);margin-bottom:8px}
+.aviso{background:var(--wash);border:1px solid #EBD9AE;border-radius:9px;padding:10px 13px;
+font-size:13px;color:#6A4E10;margin:10px 0}
+.tl{list-style:none;border-left:2px solid var(--line);padding-left:14px;margin-top:6px}
+.tl li{font-size:13px;color:var(--tx2);padding:3px 0}.tl b{color:var(--tx)}
+.tl li span{color:var(--tx3)}
+.kpis.mini{margin-top:14px;padding-top:12px;gap:22px}.kpis.mini .kpi b{font-size:16px}
+.best{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--wash);
+border:1px solid #EBD9AE;border-left:4px solid var(--gold);border-radius:10px;
+padding:12px 15px;margin:0 0 16px}
+.best .rot{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;
+color:var(--goldT);white-space:nowrap}
+.best b{font-size:16.5px;letter-spacing:-.2px}
+.best .det{font-size:12.5px;color:var(--tx2)}
+.ch{display:grid;grid-template-columns:104px 1fr;background:var(--paper);border:1px solid var(--line);
+border-left:4px solid #D9BE6A;border-radius:var(--rad);margin-bottom:14px;
+box-shadow:0 1px 2px rgba(16,24,40,.05);overflow:hidden}
+.ch.aplus{border-left-color:var(--gold)}
+.ch.b{border-left-color:#C9CDD3}.ch.c{border-left-color:#DFE2E6}.ch.d{border-left-color:#EDEFF1}
+.idcol{background:var(--soft);border-right:1px solid var(--line);padding:14px 8px;text-align:center;
+display:flex;flex-direction:column;gap:8px;align-items:center}
+.idcol .av{width:52px;height:52px}.idcol .av i{font-size:17px}
+.pos{font-size:19px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.pos em{display:block;font-style:normal;font-size:9.5px;color:var(--tx3);letter-spacing:.5px;
+margin-top:2px;text-transform:uppercase}
+.bd{border:1.5px solid var(--goldT);color:var(--goldT);border-radius:7px;padding:2px 0;width:100%;
+font-weight:700;font-size:13px;line-height:1.25}
+.ch.a .bd{border-color:#8A6D1F;color:#8A6D1F}
+.ch.b .bd,.ch.c .bd,.ch.d .bd{border-color:var(--lineS);color:var(--tx2)}
+.bd em{display:block;font-style:normal;font-size:11px;font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
+.meter{display:block;height:3px;background:#EFEFEF;border-radius:2px;margin:4px 5px 1px}
+.meter i{display:block;height:100%;background:var(--gold);border-radius:2px}
+.ch.b .meter i,.ch.c .meter i,.ch.d .meter i{background:#C9CDD3}
+.idcol .links{display:flex;flex-direction:column;gap:5px;width:100%}
+.idcol .lnk{justify-content:center;font-size:10.5px;padding:5px 4px}
+.body{padding:14px 20px}
+.body h3{font-size:18px;letter-spacing:-.2px;line-height:1.3}
+.body .role{font-size:13px;margin-bottom:6px}
+.body .rel{font-size:12.5px;color:var(--tx2);background:var(--soft);border:1px solid var(--line);
+border-radius:7px;padding:7px 11px;margin-bottom:14px}
+.body .rel b{color:var(--goldT)}
+.facts{display:grid;gap:0}
+.fact{display:grid;grid-template-columns:82px 1fr;gap:14px;align-items:baseline;padding:8px 0;
+border-bottom:1px solid #F1F2F4}
+.fact:last-child{border-bottom:0}
+.fact dt{font-size:10.5px;text-transform:uppercase;letter-spacing:1.1px;color:#6E767F;font-weight:700;padding-top:3px}
+.fact dd{font-size:14.5px}
+.fact.flow dd{color:var(--tx2)}
+.fact.warn dt{color:var(--danger)}.fact.warn dd{color:#7A2222}
+.more{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.more summary{cursor:pointer;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--tx3);
+font-weight:700;list-style:none;display:inline-block;padding:4px 9px;border:1px solid var(--line);border-radius:6px}
+.more summary::-webkit-details-marker{display:none}
+.more summary:hover{background:var(--soft);color:var(--tx2)}
+.more p{font-size:13px;color:var(--tx2);margin-top:8px}.more b{color:var(--tx)}
+@media(max-width:700px){.ch{grid-template-columns:1fr}
+.idcol{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);padding:8px 14px;gap:14px;text-align:left}
+.idcol .av{width:40px;height:40px}.idcol .av i{font-size:14px}
+.pos{font-size:16px;display:flex;align-items:baseline;gap:5px}.pos em{display:inline;margin:0}
+.bd{width:auto;padding:2px 10px}.bd em{display:inline;margin-left:5px}.meter{display:none}
+.idcol .links{flex-direction:row;margin-left:auto;width:auto}.body{padding:14px}
+.fact{grid-template-columns:1fr;gap:2px}}
+@media print{.tabs{display:none}[hidden]{display:block!important}.ch{break-inside:avoid;box-shadow:none}
+.more summary{display:none}}
+</style></head><body>
+<header class="top"><div class="in">
+<div class="eb">FLOW Executive Finders · 25 de agosto de 2026</div>
+<h1>Triangulação C2C das cooperativas do agro</h1>
+<p class="dek">Para cada cooperativa, o alvo é o cargo mais alto encontrado no organograma. A fila
+abaixo dele responde a uma pergunta só: quem, dentro da base de candidatos da Flow, é o melhor canal
+para chegar nele — na ordem, com o que falar. Onde o alvo não tem LinkedIn, o histórico datado veio de
+fonte oficial e o link está no cartão dele.</p>
+<div class="kpis">
+<div class="kpi"><b>11</b><span>de 21 cooperativas</span></div>
+<div class="kpi"><b>54</b><span>canais, todos validados</span></div>
+<div class="kpi"><b>1</b><span>faixa A+</span></div>
+<div class="kpi"><b>2</b><span>faixa A</span></div>
+<div class="kpi"><b>12</b><span>faixa B</span></div>
+</div></div></header>
+<div class="w">
+<div class="tabs"><button class="tab" data-t="t-copersucar">Copersucar <em>30</em></button><button class="tab" data-t="t-coopercitrus">Coopercitrus <em>6</em></button><button class="tab" data-t="t-coamo-agroindustrial-cooperativa">Coamo Agroindustrial Cooperativa <em>4</em></button><button class="tab" data-t="t-coplacana">Coplacana <em>3</em></button><button class="tab" data-t="t-castrolanda">Castrolanda <em>3</em></button><button class="tab" data-t="t-frisia">Frísia <em>2</em></button><button class="tab" data-t="t-integrada">Integrada <em>2</em></button><button class="tab" data-t="t-coopavel">Coopavel <em>1</em></button><button class="tab" data-t="t-agraria">Agrária <em>1</em></button><button class="tab" data-t="t-comigo">Comigo <em>1</em></button><button class="tab" data-t="t-cotrijal">Cotrijal <em>1</em></button></div>
+<div class="sel"><label for="seltri">Cooperativa</label><select id="seltri"><option value="t-copersucar">Copersucar (30)</option><option value="t-coopercitrus">Coopercitrus (6)</option><option value="t-coamo-agroindustrial-cooperativa">Coamo Agroindustrial Cooperativa (4)</option><option value="t-coplacana">Coplacana (3)</option><option value="t-castrolanda">Castrolanda (3)</option><option value="t-frisia">Frísia (2)</option><option value="t-integrada">Integrada (2)</option><option value="t-coopavel">Coopavel (1)</option><option value="t-agraria">Agrária (1)</option><option value="t-comigo">Comigo (1)</option><option value="t-cotrijal">Cotrijal (1)</option></select></div>
+<section class="tri" id="t-copersucar" hidden>
+ <div class="alvo">
+  <div class="eb">Alvo · cargo mais alto encontrado</div>
+  <h3>Tomas Caetano Manzano</h3>
+  <p class="role">CEO / Diretor-Presidente (estatutario) · Copersucar</p>
+  <div class="links row"><a class="lnk li" href="https://www.linkedin.com/in/tomas-manzano-a6a7b326" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+  <p class="fonte">Histórico datado a partir de: LinkedIn (perfil lido em 25/08/2026)</p>
+  <ul class="tl"><li><b>CEO</b> — Copersucar S/A <span>(abr/2022 – o momento)</span></li><li><b>CFO</b> — Copersucar S/A <span>(mar/2019 – abr/2022)</span></li><li><b>Diretor de estrategia, participacoes e relacao com acionistas</b> — Copersucar S/A <span>(jul/2017 – mar/2019)</span></li><li><b>Diretor de Controladoria, Tecnologia e relacao com acionistas</b> — Copersucar S/A <span>(dez/2014 – jul/2017)</span></li><li><b>Controller</b> — Copersucar S/A <span>(dez/2012 – dez/2014)</span></li><li><b>Gerente executivo de planejamento economico e financeiro</b> — Citrosuco <span>(mar/2003 – dez/2012)</span></li></ul>
+  
+  <div class="kpis mini"><div class="kpi"><b>2</b><span>faixa A</span></div><div class="kpi"><b>9</b><span>faixa B</span></div><div class="kpi"><b>9</b><span>faixa C</span></div><div class="kpi"><b>10</b><span>faixa D</span></div><div class="kpi"><b>30</b><span>canais</span></div></div>
+ </div>
+ <p class="best"><span class="rot">Ligar primeiro</span><b>Rodrigo Lima</b><span class="det">Logistics and Operations Director at Copersucar S/A · faixa A, 79.9 pontos</span></p>
+ <div class="bar"><span class="lbl">Mostrar</span><button class="pill" data-f="A" aria-pressed="true">A <em>2</em></button><button class="pill" data-f="B" aria-pressed="true">B <em>9</em></button><button class="pill" data-f="C" aria-pressed="false">C <em>9</em></button><button class="pill" data-f="D" aria-pressed="false">D <em>10</em></button><span class="count"></span></div>
+ <article class="ch a" data-faixa="A">
+ <div class="idcol">
+  <span class="av fb"><i>RL</i></span>
+  <div class="pos">1<em>na fila</em></div>
+  <div class="bd">A<em>79.9</em><span class="meter"><i style="width:80%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/rodrigo-lima-7b03212b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Rodrigo Lima <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Logistics and Operations Director at Copersucar S/A · São Paulo, Brasil</p>
+  <p class="rel"><b>N-1</b> — diretoria de linha dentro do P&amp;L do país (reporte direto provável)</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Escoamento da originação: porto, frete e armazém — o custo que decide se o produto sai.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Diretoria de linha respondendo direto a ele: demanda e cobrança na mesma mesa.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>11 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4270 AGEO Terminais, 4615 CLI Corredor Logística (+2) · originado por Thiago Pimenta, Bernardo Cavour, Igor Schultz e Ana Paula Ramos.</dd></div>
+   
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Logistics and Operations Director (jun/2022–o momento) · Operations Executive Manager (mar/2019–mai/2022) · Executive Manager of Terminals at Copersucar (jan/2016–mar/2019)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 38 · convívio 21.3 · senioridade 12 · Flow 7 · acesso 8 = <b>79.9</b></p>
+  </details>
+ </div>
+</article><article class="ch a" data-faixa="A">
+ <div class="idcol">
+  <span class="av fb"><i>DV</i></span>
+  <div class="pos">2<em>na fila</em></div>
+  <div class="bd">A<em>73.7</em><span class="meter"><i style="width:74%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/daniel-valle-b47626b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Daniel Valle <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Chief Strategy Officer | Diretor de Estratégia | M&amp;A | Business Development | Strategy | Market Intelligence | Energy Transition at Copersucar S.A. | Corporate Finance · São Paulo, Brasil</p>
+  <p class="rel"><b>Par (N0)</b> — diretoria de função corporativa: senta no comitê de diretoria com ele</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>O número dele: fechamento, forecast e orçamento da operação que ele comanda.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Par de comitê: mesma mesa de liderança, sem relação de reporte.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>7 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Shortlist · 561 Agribrasil, 480 Raízen (+2) · originado por Saulo dos Santos, Thiago Pimenta e Ana Paula Ramos.</dd></div>
+   
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Chief Strategy Officer (CSO) (abr/2024–o momento) · Head of Portfolio Management, M&amp;A, Strategy and Market Intelligence (nov/2019–set/2024)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CARGO_MUDOU.</p>
+   <p><b>Pontos:</b> cadeia 26 · convívio 13.6 · senioridade 15 · Flow 17 · acesso 8 = <b>73.7</b></p>
+  </details>
+ </div>
+</article><article class="ch b" data-faixa="B">
+ <div class="idcol">
+  <span class="av fb"><i>AA</i></span>
+  <div class="pos">3<em>na fila</em></div>
+  <div class="bd">B<em>68.4</em><span class="meter"><i style="width:68%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/andré-buainain-albano-4a94b625" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Andre Buainain Albano <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Senior Commodities Trader</p>
+  <p class="rel"><b>N-2</b> — gerência sênior/head dentro da cadeia (reporta a um direto dele)</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Mesa. Posição, prêmio e hedge — o mesmo assunto que ele tocou na fase inicial dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Um degrau abaixo: reporta a um diretor que responde a ele, então aparecia nas reuniões de linha.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>4 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou a Placement — a Flow colocou essa pessoa · 2594 Biosev, 4398 Sumitomo Corporation (+1) · originado por Saulo dos Santos e Thiago Pimenta.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Senior Sugar Trader (nov/2021–jul/2022) · Senior Ethanol Trader (ago/2018–dez/2021)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Copersucar (ago/2018 a jul/2022). Hoje: Senior Sugar Trader - Raízen. Localidade declarada: São Paulo, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 31 · convívio 7.8 · senioridade 9 · Flow 20 · acesso 6 = <b>68.4</b></p>
+  </details>
+ </div>
+</article><article class="ch b" data-faixa="B">
+ <div class="idcol">
+  <span class="av fb"><i>AC</i></span>
+  <div class="pos">4<em>na fila</em></div>
+  <div class="bd">B<em>68.2</em><span class="meter"><i style="width:68%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/amandacardosocampos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Amanda Cardoso Campos <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Coordenadora Comercial | Trading | Planejamento Estratégico · São Paulo, Brasil</p>
+  <p class="rel"><b>N-2</b> — gerência sênior/head dentro da cadeia (reporta a um direto dele)</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Mesa. Posição, prêmio e hedge — o mesmo assunto que ele tocou na fase inicial dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Um degrau abaixo: reporta a um diretor que responde a ele, então aparecia nas reuniões de linha.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>9 anos na empresa junto com ele — dividiram a fase inicial dele, quando era controller e diretor de controladoria, tecnologia e relacao com acionistas; estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Parou no Mapeamento · 481 Raízen · originado por Thiago Pimenta.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>A Flow só fez Mapeamento: não há relação construída para puxar o assunto.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Coordenador Comercial (abr/2025–o momento) · Trader Açúcar (abr/2023–abr/2025) · Planejamento Comercial Sênior - Trading Açúcar (fev/2021–abr/2023) · Planejamento Estratégico Operacional Sênior - S&amp;OP (jun/2018–jan/2021) · Analista de Qualidade e Relacionamento com Cooperados Pleno (mai/2017–mai/2018)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CARGO_MUDOU.</p>
+   <p><b>Pontos:</b> cadeia 31 · convívio 21.6 · senioridade 9 · Flow 4 · acesso 8 = <b>68.2</b></p>
+  </details>
+ </div>
+</article><article class="ch b" data-faixa="B">
+ <div class="idcol">
+  <span class="av fb"><i>LC</i></span>
+  <div class="pos">5<em>na fila</em></div>
+  <div class="bd">B<em>65.6</em><span class="meter"><i style="width:66%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/leandro-camporez-9118ab" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Leandro Camporez <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Operations Manager | Logistics, Supply Chain, Leadership, Continuous Improvement &amp; Process Optimization</p>
+  <p class="rel"><b>N-2</b> — gerência sênior/head dentro da cadeia (reporta a um direto dele)</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Escoamento da originação: porto, frete e armazém — o custo que decide se o produto sai.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Um degrau abaixo: reporta a um diretor que responde a ele, então aparecia nas reuniões de linha.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>9 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4270 AGEO Terminais, 320 Suzano (+2) · originado por Thiago Pimenta, Igor Schultz e Ana Paula Ramos.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Senior Logistics Manager (jan/2021–abr/2025) · Operations Manager - Port &amp; Terminals (mai/2016–jan/2021)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Copersucar (mai/2016 a abr/2025). Hoje: Pausa na carreira (expatriacao familiar / desenvolvimento executivo) - Pausa na carreira. Localidade declarada: Kuala Lumpur, Malásia.</p>
+   <p><b>Pontos:</b> cadeia 31 · convívio 17.8 · senioridade 9 · Flow 7 · acesso 6 = <b>65.6</b></p>
+  </details>
+ </div>
+</article><article class="ch b" data-faixa="B">
+ <div class="idcol">
+  <span class="av fb"><i>AR</i></span>
+  <div class="pos">6<em>na fila</em></div>
+  <div class="bd">B<em>63.0</em><span class="meter"><i style="width:63%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/alexandre-portas-remoli-81242461" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Alexandre Portas Remoli <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente de FP&amp;A e Mesa de Derivativos na Copersucar S/A · São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>O número dele: fechamento, forecast e orçamento da operação que ele comanda.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>14 anos na empresa junto com ele — dividiram a fase inicial dele, quando era controller e diretor de controladoria, tecnologia e relacao com acionistas; estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Shortlist · 4721 Holambra Cooperativa Agroindustrial, 4506 Inpasa (+2) · originado por Bernardo Cavour, Saulo dos Santos, Luiz Gustavo Mariano e Talita Motta.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de Planejamento Financeiro e Mesa de Commodities (ago/2022–o momento) · Coordenador de Planejamento Financeiro (mar/2019–ago/2022) · Especialista de FP&amp;A (dez/2017–mar/2019) · Analista de Controladoria (abr/2014–dez/2017) · Trainee (out/2012–mar/2014)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 27.0 · senioridade 6 · Flow 17 · acesso 8 = <b>63.0</b></p>
+  </details>
+ </div>
+</article><article class="ch b" data-faixa="B">
+ <div class="idcol">
+  <span class="av fb"><i>TS</i></span>
+  <div class="pos">7<em>na fila</em></div>
+  <div class="bd">B<em>62.5</em><span class="meter"><i style="width:62%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/thiago-struminski-24314214" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Thiago Struminski <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Chief Financial Officer - CFO / Board Member · São Paulo, Brasil</p>
+  <p class="rel"><b>Par (N0)</b> — diretoria de função corporativa: senta no comitê de diretoria com ele</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>O número dele: fechamento, forecast e orçamento da operação que ele comanda.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Par de comitê: mesma mesa de liderança, sem relação de reporte.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>3 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Entrevista · 5030 CSN, 4435 Combio Energia (+3) · originado por Luiz Gustavo Mariano e Brunna Baggio Garcia Silveira.</dd></div>
+   
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Chief Financial Officer - CFO (jun/2023–o momento)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 26 · convívio 6.5 · senioridade 15 · Flow 12 · acesso 8 = <b>62.5</b></p>
+  </details>
+ </div>
+</article><article class="ch b" data-faixa="B">
+ <div class="idcol">
+  <span class="av fb"><i>EF</i></span>
+  <div class="pos">8<em>na fila</em></div>
+  <div class="bd">B<em>62.0</em><span class="meter"><i style="width:62%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/eliane-fregoneze-b489a534" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Eliane Fregoneze <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente de Planejamento de Operações at Copersucar · São Paulo, Brasil</p>
+  <p class="rel"><b>N-3</b> — gerência regional/planta dentro da cadeia</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Gerência regional, dois a três degraus abaixo: chegava a ele pelo diretor da área.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>14 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4409 Ipiranga · originado por Thiago Pimenta.</dd></div>
+   
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de Planejamento de Operações (mai/2011–o momento) · Especialista em Projetos Logísticos (jul/2010–abr/2011) · Especialista em Sustentabilidade (dez/2008–jun/2010) · Especialista em Planejamento de Operações (nov/2002–nov/2008) · Especialista em Logística de Varejo (ago/2000–out/2002) · Assistente Técnico Industrial (ago/1999–jul/2000) · Analista de Qualidade (dez/1996–ago/1999)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 22 · convívio 24.0 · senioridade 6 · Flow 7 · acesso 8 = <b>62.0</b></p>
+  </details>
+ </div>
+</article><article class="ch b" data-faixa="B">
+ <div class="idcol">
+  <span class="av fb"><i>DA</i></span>
+  <div class="pos">9<em>na fila</em></div>
+  <div class="bd">B<em>60.0</em><span class="meter"><i style="width:60%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/dalbi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Dalbi Arruda <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">EXECUTIVO de TECNOLOGIA | HEAD PROJETOS TRANSFORMAÇÃO, Ajudo empresas a aumentarem sua eficiência gerando resultados sustentáveis, construindo estratégias, desenvolvendo pessoas e implementando processos eficientes.</p>
+  <p class="rel"><b>Par (N0)</b> — diretoria de função corporativa: senta no comitê de diretoria com ele</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Par de comitê: mesma mesa de liderança, sem relação de reporte.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>7 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 1323 Paper Excellence · originado por Leandro Pedrosa.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Sustentabilidade, Pessoas e Comunicação (jun/2022–jun/2024) · Sponsor Comitê Diversidade (abr/2020–jun/2022) · CIO &amp; Head CSC (jul/2017–abr/2024)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Copersucar (jul/2017 a jun/2024). Hoje: TI | Inovação e digitalização | Dados e inteligência - Unimed Campinas. Localidade declarada: São Paulo, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 26 · convívio 13.8 · senioridade 12 · Flow 7 · acesso 6 = <b>60.0</b></p>
+  </details>
+ </div>
+</article><article class="ch b" data-faixa="B">
+ <div class="idcol">
+  <span class="av fb"><i>HA</i></span>
+  <div class="pos">10<em>na fila</em></div>
+  <div class="bd">B<em>58.6</em><span class="meter"><i style="width:59%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/henrique-araújo-ab934950" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Henrique Araújo <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Diretor de Relações Institucionais - Chief Public Affairs - Board Member · São Paulo, Brasil</p>
+  <p class="rel"><b>Par (N0)</b> — diretoria/VP no país, fora da cadeia comercial</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Par de comitê: mesma mesa de liderança, sem relação de reporte.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>3 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Entrevista · 4305 Paper Excellence Group, 802 ANAV · originado por Leandro Pedrosa e Thiago Pimenta.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Convivência curta, de 2.7 anos.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Diretor de Relacões Institucionais e Governamentais e membro do Comitê Executivo (jan/2024–o momento)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 26 · convívio 5.3 · senioridade 12 · Flow 12 · acesso 8 = <b>58.6</b></p>
+  </details>
+ </div>
+</article><article class="ch b" data-faixa="B">
+ <div class="idcol">
+  <span class="av fb"><i>DC</i></span>
+  <div class="pos">11<em>na fila</em></div>
+  <div class="bd">B<em>56.5</em><span class="meter"><i style="width:56%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/denner-carvalho-34164953" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Denner Carvalho <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente Executivo Financeiro e FP&amp;A na Copersucar S/A · Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>O número dele: fechamento, forecast e orçamento da operação que ele comanda.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>13 anos na empresa junto com ele — dividiram a fase inicial dele, quando era controller e diretor de controladoria, tecnologia e relacao com acionistas; estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 304 ALZ Grãos, 4598 Amaggi (+2) · originado por Thiago Pimenta, Brunna Baggio Garcia Silveira e Saulo dos Santos.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente Executivos Financeiro e FP&amp;A (jan/2020–o momento) · Gerente de planejamento financeiro (out/2015–jan/2020) · Controller (jul/2013–jan/2020)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 27.0 · senioridade 9 · Flow 7 · acesso 8 = <b>56.5</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>JT</i></span>
+  <div class="pos">12<em>na fila</em></div>
+  <div class="bd">C<em>51.7</em><span class="meter"><i style="width:52%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/juliana-telles-a63a1745" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Juliana Telles <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Commodities Agrícolas e Infraestrutura | Supply Chain, Estruturação de Soluções, Descarbonização e P&amp;L · São Paulo, Brasil</p>
+  <p class="rel"><b>N-3</b> — gerência regional/planta dentro da cadeia</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Escoamento da originação: porto, frete e armazém — o custo que decide se o produto sai.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Gerência regional, dois a três degraus abaixo: chegava a ele pelo diretor da área.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>4 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Entrevista · 583 Ultracargo, 5023 Sabesp · originado por Ana Paula Ramos e Leandro Pedrosa.</dd></div>
+   
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de logística (fev/2025–o momento) · Gerente Comercial Logística (out/2022–jan/2025)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 22 · convívio 7.8 · senioridade 6 · Flow 12 · acesso 8 = <b>51.7</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>JM</i></span>
+  <div class="pos">13<em>na fila</em></div>
+  <div class="bd">C<em>50.9</em><span class="meter"><i style="width:51%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/josé-carlos-souza-de-miranda-3220025" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>José Carlos Souza De Miranda <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Coordenador de Programação e CCO no Terminal Açucareiro Copersucar · Santos, São Paulo, Brasil</p>
+  <p class="rel"><b>N-4</b> — coordenação/analista dentro da cadeia</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Escoamento da originação: porto, frete e armazém — o custo que decide se o produto sai.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Coordenação, longe do nível dele.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>14 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4270 AGEO Terminais · originado por Thiago Pimenta.</dd></div>
+   
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Coordenador de Programação e CCO na Copersucar (abr/1999–o momento) · Lider de Operações - bordo (SEM_DATA–SEM_DATA)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CARGO_MUDOU.</p>
+   <p><b>Pontos:</b> cadeia 13 · convívio 24.0 · senioridade 3 · Flow 7 · acesso 8 = <b>50.9</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>SM</i></span>
+  <div class="pos">14<em>na fila</em></div>
+  <div class="bd">C<em>50.3</em><span class="meter"><i style="width:50%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/simone-matsubara-8bb49926" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Simone Matsubara <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Consultora Contábil | Especialista em Controladoria e Contabilidade | IFRS | CRC</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>O número dele: fechamento, forecast e orçamento da operação que ele comanda.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>11 anos na empresa junto com ele — dividiram a fase inicial dele, quando era controller e diretor de controladoria, tecnologia e relacao com acionistas; estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 1033 Tigre, 4509 Inpasa · originado por Katyanna Cerchiari e Saulo dos Santos.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de controladoria (out/2023–dez/2024) · Coordenadora de Controladoria (mai/2018–out/2023) · Especialista em contabilidade (out/2013–mai/2018)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Copersucar (out/2013 a dez/2024). Hoje: Especialista em contabilidade - Inspirali Educação. Localidade declarada: São Paulo, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 25.3 · senioridade 6 · Flow 7 · acesso 6 = <b>50.3</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>LB</i></span>
+  <div class="pos">15<em>na fila</em></div>
+  <div class="bd">C<em>50.1</em><span class="meter"><i style="width:50%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/luciano-bozza-49832778" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Luciano Bozza <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Treasury Manager na Copersucar S/A · São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>O número dele: fechamento, forecast e orçamento da operação que ele comanda.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>10 anos na empresa junto com ele — dividiram a fase inicial dele, quando era controller e diretor de controladoria, tecnologia e relacao com acionistas; estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4265 Edge, 4972 GOL (+2) · originado por Brunna Baggio Garcia Silveira, Katyanna Cerchiari e Luiz Gustavo Mariano.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Treasury Manager (ago/2022–o momento) · Coordenador financeiro (jun/2018–jul/2022) · Consultor financeiro (ago/2016–jun/2018)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 23.1 · senioridade 6 · Flow 7 · acesso 8 = <b>50.1</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>TL</i></span>
+  <div class="pos">16<em>na fila</em></div>
+  <div class="bd">C<em>48.1</em><span class="meter"><i style="width:48%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/tarsila-hanna-kaneko-laurino-619418154" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Tarsila Hanna Kaneko Laurino <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Coordenadora de Controladoria na Copersucar S/A · São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>O número dele: fechamento, forecast e orçamento da operação que ele comanda.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>14 anos na empresa junto com ele — dividiram a fase inicial dele, quando era controller e diretor de controladoria, tecnologia e relacao com acionistas; estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Parou no Mapeamento · 1572 Mercon Coffee Group, 1730 Camino Education · originado por Igor Schultz e Carolina Silva.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Coordenadora de controladoria (out/2023–o momento) · Especialista de Contabilidade Societária (abr/2021–o momento) · Analista sênior de contabilidade societária (2018–abr/2021) · Analista de planejamento financeiro - consolidação do resultado gerencial (nov/2014–mar/2018) · Analista sênior de planejamento financeiro - business controller (set/2011–out/2014)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 27.0 · senioridade 3 · Flow 4 · acesso 8 = <b>48.1</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>CG</i></span>
+  <div class="pos">17<em>na fila</em></div>
+  <div class="bd">C<em>46.5</em><span class="meter"><i style="width:46%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/camila-lima-gonçalves-50ba2540" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Camila Lima Gonçalves <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Finance and Risk Management Senior Executive</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>12 anos na empresa junto com ele — dividiram a fase inicial dele, quando era controller e diretor de controladoria, tecnologia e relacao com acionistas; estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 646 Raízen · originado por Saulo dos Santos.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Executiva Senior de Gestao de Riscos (jul/2023–fev/2025) · Gerente Executiva de Finanças e Riscos (abr/2019–out/2020) · Gerente Financeira (ago/2017–abr/2019) · Gerente de Riscos (jul/2013–jul/2017)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Copersucar (jul/2013 a fev/2025). Hoje: Vice President of Risk Management - Eco-Energy LLC. Localidade declarada: São Paulo, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 26.2 · senioridade 1 · Flow 7 · acesso 6 = <b>46.5</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>JJ</i></span>
+  <div class="pos">18<em>na fila</em></div>
+  <div class="bd">C<em>45.0</em><span class="meter"><i style="width:45%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/julio-cesar-galvão-dias-junior-9a166bb9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Julio Cesar Galvão Dias Junior <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente de Riscos na Copersucar S/A · São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>9 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4253 Auren Energia · originado por Leandro Pedrosa.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de Risco de Mercado, Auditoria e Controles Internos (ago/2022–o momento) · Coordenador de Riscos (jul/2019–jul/2022) · Consultor (mai/2018–jul/2019) · Especialista Gestao de Contratos (nov/2017–mai/2018)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 17.6 · senioridade 6 · Flow 7 · acesso 8 = <b>45.0</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>TS</i></span>
+  <div class="pos">19<em>na fila</em></div>
+  <div class="bd">C<em>44.0</em><span class="meter"><i style="width:44%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/thiagocostasouto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Thiago Costa Souto <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente de Operações, Planejamento e Projetos de Biometano | Novos Negócios | Estratégia · São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>6 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Entrevista · 1475 Atvos · originado por Bernardo Cavour.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de Operações, Planejamento e Projetos de Biometano (jul/2026–o momento) · Coordenador de Novos Negócios, M&amp;A e Estratégia (dez/2020–jul/2026)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CARGO_MUDOU.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 11.5 · senioridade 6 · Flow 12 · acesso 8 = <b>44.0</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>ES</i></span>
+  <div class="pos">20<em>na fila</em></div>
+  <div class="bd">C<em>43.2</em><span class="meter"><i style="width:43%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/everaldo-santos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Everaldo Oliveira Santos <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Eng. Segurança do Trabalho | Green Belt | Lean Six Sigma | Nebosh IGC · Santos, São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>7 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Entrevista · 4918 TEG TEAG TES Terminais Exportadores · originado por Saulo dos Santos.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Coordenador de Segurança do Trabalho e Meio Ambiente (abr/2025–o momento) · Supervisor de Segurança do Trabalho e Meio Ambiente (fev/2021–abr/2025) · Técnico em Segurança do Trabalho (nov/2019–fev/2021)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 13.6 · senioridade 3 · Flow 12 · acesso 8 = <b>43.2</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>AK</i></span>
+  <div class="pos">21<em>na fila</em></div>
+  <div class="bd">D<em>39.0</em><span class="meter"><i style="width:39%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/alírio-kameoka-26148634" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Alírio Kameoka <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Coordenador de controladoria na Copersucar S/A · São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>O número dele: fechamento, forecast e orçamento da operação que ele comanda.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>9 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Parou no Mapeamento · 1764 Da Mata · originado por Talita Motta.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Controllership Coordinator (mar/2022–o momento) · Controllership specialist (ago/2017–mar/2022)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 18.1 · senioridade 3 · Flow 3 · acesso 8 = <b>39.0</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>JP</i></span>
+  <div class="pos">22<em>na fila</em></div>
+  <div class="bd">D<em>38.0</em><span class="meter"><i style="width:38%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/jéssica-piffer-398b4b92" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Jéssica Piffer <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Tax Manager|Compliance fiscal| Planejamento</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>4 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Entrevista · 4204 NovaAgri, 1234 Athena Saúde · originado por Igor Schultz.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Tax Manager (abr/2024–abr/2026) · Tax Coordinator (out/2022–abr/2024)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Copersucar (out/2022 a abr/2026). Hoje: Tax Manager EBS - The Mosaic Company - Brasil. Localidade declarada: Caieiras, São Paulo, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 7.0 · senioridade 6 · Flow 12 · acesso 6 = <b>38.0</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>CF</i></span>
+  <div class="pos">23<em>na fila</em></div>
+  <div class="bd">D<em>37.8</em><span class="meter"><i style="width:38%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/carolina-freixo-0a1807109/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Carolina Freixo <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Relações Governamentais e Institucionais | Políticas Públicas | Advocacy Estratégico | Articulação Intergovernamental · São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função de suporte</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função de apoio: contato pontual.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Shortlist · 4924 TEG TEAG TES Terminais Exportadores · originado por Saulo dos Santos.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Especialista em Relações Institucionais e Governamentais (abr/2024–o momento)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 8 · convívio 4.8 · senioridade 3 · Flow 17 · acesso 8 = <b>37.8</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>GS</i></span>
+  <div class="pos">24<em>na fila</em></div>
+  <div class="bd">D<em>36.4</em><span class="meter"><i style="width:36%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/giovanna-sanchez-4166459" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Giovanna Sanchez <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Coordenadora de Execução - Mercado Doméstico e Comércio Exterior na Evolua Etanol</p>
+  <p class="rel"><b>Fora da cadeia</b> — função de suporte</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Execução do que a mesa fecha: contrato virando embarque, documento e despacho.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função de apoio: contato pontual.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>10 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Parou no Mapeamento · 445 CBA · originado por Brunna Baggio Garcia Silveira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Supervisor de importação e exportação (jun/2016–ago/2022) · Especialista em exportação e importação (jun/2016–jun/2018) · Analista Sênior de importação e exportação (jun/2009–jun/2016)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Copersucar (jun/2009 a ago/2022). Hoje: Coordenadora de Execução Mercado Interno e Externo - Evolua Etanol. Localidade declarada: São Paulo, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 8 · convívio 19.3 · senioridade 3 · Flow 3 · acesso 6 = <b>36.4</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>KG</i></span>
+  <div class="pos">25<em>na fila</em></div>
+  <div class="bd">D<em>34.1</em><span class="meter"><i style="width:34%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/keithgrolla/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Keith Grolla <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Analista de Controladoria Pleno da empresa Copersucar · São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>O número dele: fechamento, forecast e orçamento da operação que ele comanda.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>5 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4943 Radar Propriedades Agrícolas · originado por Saulo dos Santos.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Analista de Planejamento Financeiro Sênior (nov/2025–o momento) · Analista Sênior de Controladoria (mai/2024–out/2025) · Analista de Controladoria Pleno (abr/2021–abr/2024)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 10.8 · senioridade 1 · Flow 7 · acesso 8 = <b>34.1</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>GA</i></span>
+  <div class="pos">26<em>na fila</em></div>
+  <div class="bd">D<em>33.8</em><span class="meter"><i style="width:34%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/gustavo-almeida-a4729021" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Gustavo Almeida <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">SAP &amp; Transformação Digital | Liderança Estratégica de Portfólio | ERP &amp; Eficiência Operacional</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Sistema que roda a operação comercial dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>3 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Entrevista · 4315 ISA Energia · originado por Leandro Pedrosa.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Coordenador de TI (fev/2023–nov/2025)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Copersucar (fev/2023 a nov/2025). Hoje: Líder de Portfólio SAP &amp; Transformação Digital - Ultracargo. Localidade declarada: São Paulo, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 5.5 · senioridade 3 · Flow 12 · acesso 6 = <b>33.8</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>EF</i></span>
+  <div class="pos">27<em>na fila</em></div>
+  <div class="bd">D<em>29.9</em><span class="meter"><i style="width:30%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/eduardoforattini" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Eduardo Forattini <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Executive in Governance, Risk &amp; Compliance | Board Advisor | Strategic Risk Management &amp; Corporate Governance</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Contrato de compra e de exportação — o papel que sustenta a operação.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Parou no Mapeamento · 1031 CMAA · originado por Camila Junqueira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Head of Internal Audit, Operational Risks, Internal Controls and Compliance (set/2020–nov/2022) · Secretary of the Audit and Risk Committee (set/2020–nov/2022)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Copersucar (set/2020 a nov/2022). Hoje: Internal Audit Partner - SYARD - Fraud | Ethics | Compliance; Senior Consultant - Thinkerest Consultoria Empresarial; Member of the Governance Board - Tembici. Localidade declarada: São Paulo, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 4.3 · senioridade 9 · Flow 3 · acesso 6 = <b>29.9</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>DI</i></span>
+  <div class="pos">28<em>na fila</em></div>
+  <div class="bd">D<em>25.3</em><span class="meter"><i style="width:25%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/danilo-fascina-ishikawa-816aa014" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Danilo Fascina Ishikawa <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Investments | M&amp;A | Portfolio Management | Corporate Strategy | Private Equity | @SALIC</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 66 Ultracargo, 70 Grupo Petrópolis (+1) · originado por Ana Paula Ramos.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Portfolio Management, M&amp;A and Business Development (out/2021–dez/2023)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Copersucar (out/2021 a dez/2023). Hoje: International Investments AVP - SALIC. Localidade declarada: Riade, Arábia Saudita.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 4.3 · senioridade 1 · Flow 6 · acesso 6 = <b>25.3</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>RP</i></span>
+  <div class="pos">29<em>na fila</em></div>
+  <div class="bd">D<em>25.0</em><span class="meter"><i style="width:25%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/rodrigo-pilatti" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Rodrigo Pilatti <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Analista de M&amp;A, Estratégia e Novos Negócios · São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos na empresa junto com ele — estava lá quando ele era CFO e depois CEO.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 1472 Atvos · originado por Bernardo Cavour.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>O perfil não mostra empregador atual: confirmar o vínculo antes de ligar.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Analista de M&amp;A, Estratégia e Novos Negócios (out/2022–abr/2025)</p><p><b>Situação:</b> Perfil sem empregador visível — vínculo a confirmar</p><p><b>Validação:</b> Validado 25/08/2026: passou pela Copersucar (out/2022 a abr/2025) e o perfil nao declara empregador atual.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 5.0 · senioridade 1 · Flow 7 · acesso 4 = <b>25.0</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>AC</i></span>
+  <div class="pos">30<em>na fila</em></div>
+  <div class="bd">D<em>25.0</em><span class="meter"><i style="width:25%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/antônio-cirillo-b85aa592" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Antônio Cirillo <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Coordenador de Seguros na Copersucar S.A. · São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>O número dele: fechamento, forecast e orçamento da operação que ele comanda.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>O perfil nao informa o periodo dos cargos: sobreposicao nao mensuravel.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4265 Edge · originado por Brunna Baggio Garcia Silveira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>O LinkedIn lista o cargo sem data de inicio - o tempo de convivio nao pode ser medido.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Coordenador de tesouraria e seguros (SEM_DATA–SEM_DATA) · Coordenador de Tesouraria e Seguros (SEM_DATA–SEM_DATA)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO. O perfil nao informa o periodo dos cargos, entao o tempo de convivio nao e mensuravel.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 0.0 · senioridade 3 · Flow 6 · acesso 8 = <b>25.0</b></p>
+  </details>
+ </div>
+</article>
+</section><section class="tri" id="t-coopercitrus" hidden>
+ <div class="alvo">
+  <div class="eb">Alvo · cargo mais alto encontrado</div>
+  <h3>Fernando Degobbi</h3>
+  <p class="role">Presidente Executivo (CEO) · Coopercitrus</p>
+  <div class="links row"><a class="lnk li" href="https://www.linkedin.com/in/fernando-degobbi-coopercitrus-84431384" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+  <p class="fonte">Histórico datado a partir de: LinkedIn (perfil lido em 25/08/2026)</p>
+  <ul class="tl"><li><b>Diretor Presidente</b> — Coopercitrus <span>(abr/2018 – o momento)</span></li><li><b>Diretor financeiro</b> — Coopercitrus <span>(dez/2004 – o momento)</span></li><li><b>Gerente de produto</b> — Jacto <span>(mai/2002 – dez/2004)</span></li><li><b>Coordenador comercial</b> — Valtra Inc. <span>(out/1994 – mai/2002)</span></li></ul>
+  
+  <div class="kpis mini"><div class="kpi"><b>1</b><span>faixa B</span></div><div class="kpi"><b>3</b><span>faixa C</span></div><div class="kpi"><b>2</b><span>faixa D</span></div><div class="kpi"><b>6</b><span>canais</span></div></div>
+ </div>
+ <p class="best"><span class="rot">Ligar primeiro</span><b>Simonia Sabadin</b><span class="det">CFO na Coopercitrus · faixa B, 66.8 pontos</span></p>
+ <div class="bar"><span class="lbl">Mostrar</span><button class="pill" data-f="B" aria-pressed="true">B <em>1</em></button><button class="pill" data-f="C" aria-pressed="false">C <em>3</em></button><button class="pill" data-f="D" aria-pressed="false">D <em>2</em></button><span class="count"></span></div>
+ <article class="ch b" data-faixa="B">
+ <div class="idcol">
+  <span class="av fb"><i>SS</i></span>
+  <div class="pos">1<em>na fila</em></div>
+  <div class="bd">B<em>66.8</em><span class="meter"><i style="width:67%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/siminia-sabadin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Simonia Sabadin <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">CFO na Coopercitrus · São José do Rio Preto, São Paulo, Brasil</p>
+  <p class="rel"><b>Par (N0)</b> — diretoria/VP no país, fora da cadeia comercial</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Par de comitê: mesma mesa de liderança, sem relação de reporte.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>8 anos na empresa junto com ele — estava lá quando ele era Diretor Presidente.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4721 Holambra Cooperativa Agroindustrial, 550 ALZ Grãos · originado por Bernardo Cavour e Thiago Pimenta.</dd></div>
+   
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> CEO (mar/2024–o momento) · CFO (ago/2018–o momento)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 26 · convívio 16.1 · senioridade 15 · Flow 7 · acesso 8 = <b>66.8</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>BV</i></span>
+  <div class="pos">2<em>na fila</em></div>
+  <div class="bd">C<em>49.1</em><span class="meter"><i style="width:49%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/bruno-varrichio-45756937" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Bruno Varrichio <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Especialista em Inteligência Comercial no Agro | CRM, Dados e Estratégia de Vendas | Transformando dados em estratégias</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>19 anos na empresa junto com ele — estava lá quando ele era Diretor Presidente.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 986 Holambra Cooperativa Agroindustrial · originado por Luiz Gustavo Mariano.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de Marketing (nov/2015–mar/2024) · Analista de Suporte Técnico (abr/2014–nov/2015) · Suporte (abr/2004–ago/2010)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Coopercitrus (abr/2004 a mar/2024). Hoje: Fundador - Cultura. Localidade declarada: Bebedouro, São Paulo, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 24.0 · senioridade 6 · Flow 7 · acesso 6 = <b>49.1</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>PP</i></span>
+  <div class="pos">3<em>na fila</em></div>
+  <div class="bd">C<em>43.8</em><span class="meter"><i style="width:44%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/pedro-landi-krauss-pereira-08383064" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Pedro Landi Krauss Pereira <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente Comercial na Café Brasil Fertilizantes - Região da Alta Mogiana</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>9 anos na empresa junto com ele — estava lá quando ele era Diretor Presidente.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 1385 FS Bioenergia · originado por Igor Schultz.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente CSC - Coopercitrus (out/2020–jan/2025) · Gerente de filial Coopercitrus - Shopping Rural e Valtra (abr/2017–out/2020) · Coordenador de Núcleo - Itamogi/MG (nov/2015–abr/2017)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Coopercitrus (nov/2015 a jan/2025). Hoje: nao declarado. Localidade declarada: São Sebastião do Paraíso, Minas Gerais, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 18.3 · senioridade 6 · Flow 7 · acesso 6 = <b>43.8</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>MG</i></span>
+  <div class="pos">4<em>na fila</em></div>
+  <div class="bd">C<em>43.5</em><span class="meter"><i style="width:44%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/marcelo-geraldelli-360b6475" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Marcelo Geraldelli <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Controller -Sociedade Cooperativa - SAP - S-4/HANA - Líder de Implantação da Reforma Tributária · Bebedouro, São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>A planta onde o produto dele é feito: margem, capacidade e parada.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>11 anos na empresa junto com ele — estava lá quando ele era Diretor Presidente.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Parou no Mapeamento · 1572 Mercon Coffee Group · originado por Igor Schultz.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Controller (set/2015–o momento)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 22.0 · senioridade 3 · Flow 4 · acesso 8 = <b>43.5</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>GF</i></span>
+  <div class="pos">5<em>na fila</em></div>
+  <div class="bd">D<em>39.5</em><span class="meter"><i style="width:40%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/gustavoborbaferrari" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Gustavo Borba Ferrari <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente de Governança, Riscos, Compliance, Controles Internos e Auditoria Interna na Coopercitrus · Bebedouro, São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Contrato de compra e de exportação — o papel que sustenta a operação.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>6 anos na empresa junto com ele — estava lá quando ele era Diretor Presidente.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4566 Goodman, 1031 CMAA · originado por Bernardo Cavour e Camila Junqueira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de Governança, Riscos, Compliance, Controles Internos e Auditoria Interna na Coopercitrus (abr/2022–o momento) · Coordenador de Governança, Gestão de Risco, Compliance e Controles Internos (nov/2020–abr/2022)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 11.6 · senioridade 6 · Flow 7 · acesso 8 = <b>39.5</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>OS</i></span>
+  <div class="pos">6<em>na fila</em></div>
+  <div class="bd">D<em>38.9</em><span class="meter"><i style="width:39%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/orivaldo-barros-da-silva-479a40153" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Orivaldo Barros da Silva <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente Corporativo de Logística</p>
+  <p class="rel"><b>N-3</b> — gerência regional/planta dentro da cadeia</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Escoamento da originação: porto, frete e armazém — o custo que decide se o produto sai.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Gerência regional, dois a três degraus abaixo: chegava a ele pelo diretor da área.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>Sem sobreposição medida: histórico de cargos não coletado.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 804 ReGra Logistica · originado por Leandro Pedrosa.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>A URL do CRM não existe mais: reencontrar o perfil antes de qualquer contato.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> — histórico não coletado</p><p><b>Situação:</b> URL do CRM não existe mais — reencontrar o perfil antes de acionar</p><p><b>Validação:</b> Validado 25/08/2026: a URL do CRM nao existe mais (404) e a busca por nome nao localizou o perfil. Reencontrar antes de acionar.</p>
+   <p><b>Pontos:</b> cadeia 22 · convívio 5.0 · senioridade 6 · Flow 7 · acesso 2 = <b>38.9</b></p>
+  </details>
+ </div>
+</article>
+</section><section class="tri" id="t-coamo-agroindustrial-cooperativa" hidden>
+ <div class="alvo">
+  <div class="eb">Alvo · cargo mais alto encontrado</div>
+  <h3>Airton Galinari</h3>
+  <p class="role">Presidente-Executivo (CEO) · Coamo Agroindustrial Cooperativa</p>
+  <div class="links row"><a class="lnk web" href="https://jornalnoroeste.com/pagina/norocast/norocast-recebe-airton-galinari-presidente-executivo-da-coamo-em-episodio-especial-nesta-terca-feira" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 100 18 9 9 0 000-18zM3.6 9h16.8M3.6 15h16.8M12 3c2.5 2.4 3.8 5.4 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3z"/></svg> Fonte oficial</a></div>
+  <p class="fonte">Histórico datado a partir de: Jornal Noroeste / NoroCast (perfil biografico, 16/03/2026) + Parana Cooperativo (23/01/2026)</p>
+  <ul class="tl"><li><b>Presidente-Executivo (1o da historia da Coamo, novo modelo de governanca)</b> — Coamo <span>(fev/2020 – o momento)</span></li><li><b>Superintendente de Logistica e Operacoes</b> — Coamo <span>(ano nao informado pela fonte – 2020)</span></li><li><b>Superintendente de Operacoes</b> — Coamo <span>(ano nao informado pela fonte – ano nao informado)</span></li><li><b>Gerente industrial no terminal portuario de Paranagua</b> — Coamo <span>(ano nao informado pela fonte – ano nao informado)</span></li><li><b>Gerente da destilaria de alcool em Campo Mourao</b> — Coamo <span>(1987 – ano nao informado)</span></li></ul>
+  <p class="aviso">Executivo de carreira: 39 anos de Coamo (jan/2026). Os cargos intermediarios nao tem ano na fonte - a entrada em 1987 e a posse em fev/2020 estao documentadas.</p>
+  <div class="kpis mini"><div class="kpi"><b>1</b><span>faixa A+</span></div><div class="kpi"><b>2</b><span>faixa C</span></div><div class="kpi"><b>1</b><span>faixa D</span></div><div class="kpi"><b>4</b><span>canais</span></div></div>
+ </div>
+ <p class="best"><span class="rot">Ligar primeiro</span><b>Edenilson Oliveira</b><span class="det">Diretor de logística de operações · faixa A+, 85.2 pontos</span></p>
+ 
+ <article class="ch aplus" data-faixa="A+">
+ <div class="idcol">
+  <span class="av fb"><i>EO</i></span>
+  <div class="pos">1<em>na fila</em></div>
+  <div class="bd">A+<em>85.2</em><span class="meter"><i style="width:85%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/edenilson-oliveira-617aa6181" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Edenilson Oliveira <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Diretor de logística de operações · Campo Mourao, Parana, Brasil</p>
+  <p class="rel"><b>N-1</b> — diretoria de linha dentro do P&amp;L do país (reporte direto provável)</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Escoamento da originação: porto, frete e armazém — o custo que decide se o produto sai.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Diretoria de linha respondendo direto a ele: demanda e cobrança na mesma mesa.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>35 anos na empresa junto com ele — dividiram a fase inicial dele, quando era gerente da destilaria, gerente industrial no porto de Paranagua e superintendente de logistica e operacoes; estava lá quando ele era Presidente-Executivo.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4258 Zen-Noh Grain Brasil, 4615 CLI Corredor Logística · originado por Saulo dos Santos e Bernardo Cavour.</dd></div>
+   
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Diretor de logistica de operacoes (fev/1992–o momento)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 38 · convívio 27.0 · senioridade 12 · Flow 7 · acesso 8 = <b>85.2</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>AM</i></span>
+  <div class="pos">2<em>na fila</em></div>
+  <div class="bd">C<em>50.0</em><span class="meter"><i style="width:50%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/antonio-cesar-marini-6515592a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Antonio Cesar Marini <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente de Gestão de Pessoas na COAMO AGROINDUSTRIAL COOPERATIVA · Campo Mourão, Paraná, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>A gente do time dele: headcount, sucessão e avaliação de quem reporta a ele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>40 anos na empresa junto com ele — estava lá quando ele era Presidente-Executivo.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 1425 Grupo Fernando Ribas Taques · originado por Camila Junqueira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de Gestão de Pessoas (abr/1985–o momento)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 24.0 · senioridade 6 · Flow 6 · acesso 8 = <b>50.0</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>RL</i></span>
+  <div class="pos">3<em>na fila</em></div>
+  <div class="bd">C<em>49.1</em><span class="meter"><i style="width:49%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/rodolpho-c-g-leite-36495b3b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Rodolpho C. G. Leite <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente de Transportes e Veículos - Coamo · Campo Mourão, Paraná, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função de suporte</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função de apoio: contato pontual.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>14 anos na empresa junto com ele — dividiram a fase inicial dele, quando era gerente da destilaria, gerente industrial no porto de Paranagua e superintendente de logistica e operacoes; estava lá quando ele era Presidente-Executivo.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Parou no Mapeamento · 1688 Da Mata · originado por Saulo dos Santos.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de Transportes e Veículos (jul/2017–o momento) · Chefe do Departamento de Manutenção de Veículos (out/2012–o momento)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 8 · convívio 27.0 · senioridade 6 · Flow 4 · acesso 8 = <b>49.1</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>FK</i></span>
+  <div class="pos">4<em>na fila</em></div>
+  <div class="bd">D<em>22.2</em><span class="meter"><i style="width:22%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/fernando-konitz-engenheiro-mecanico-gerente-de-manutencao" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Fernando Konitz <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Coordenador de Departamento de Manutenção Industrial</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>A planta onde o produto dele é feito: margem, capacidade e parada.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>Sem sobreposição medida: histórico de cargos não coletado.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Parou no Mapeamento · 1514 Amaggi · originado por Thiago Pimenta.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>A URL do CRM não existe mais: reencontrar o perfil antes de qualquer contato.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> — histórico não coletado</p><p><b>Situação:</b> URL do CRM não existe mais — reencontrar o perfil antes de acionar</p><p><b>Validação:</b> Validado 25/08/2026: a URL do CRM nao existe mais (404) e a busca por nome nao localizou o perfil. Reencontrar antes de acionar.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 5.0 · senioridade 3 · Flow 4 · acesso 2 = <b>22.2</b></p>
+  </details>
+ </div>
+</article>
+</section><section class="tri" id="t-coplacana" hidden>
+ <div class="alvo">
+  <div class="eb">Alvo · cargo mais alto encontrado</div>
+  <h3>Marcos Farhat</h3>
+  <p class="role">Diretor Presidente e Presidente do Conselho de Administracao · Coplacana</p>
+  <div class="links row"><a class="lnk li" href="https://www.linkedin.com/in/marcos-farhat-a0b036327/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+  <p class="fonte">Histórico datado a partir de: LinkedIn (perfil lido em 25/08/2026)</p>
+  <ul class="tl"><li><b>Diretor Presidente</b> — COPLACANA <span>(mar/2024 – o momento)</span></li></ul>
+  
+  <div class="kpis mini"><div class="kpi"><b>1</b><span>faixa B</span></div><div class="kpi"><b>1</b><span>faixa C</span></div><div class="kpi"><b>1</b><span>faixa D</span></div><div class="kpi"><b>3</b><span>canais</span></div></div>
+ </div>
+ <p class="best"><span class="rot">Ligar primeiro</span><b>Roberto Rossi</b><span class="det">Diretor de Negócios | COPLACANA - Orgulho do Agro · faixa B, 69.4 pontos</span></p>
+ 
+ <article class="ch b" data-faixa="B">
+ <div class="idcol">
+  <span class="av fb"><i>RR</i></span>
+  <div class="pos">1<em>na fila</em></div>
+  <div class="bd">B<em>69.4</em><span class="meter"><i style="width:69%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/roberto-rossi-7b740417" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Roberto Rossi <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Diretor de Negócios | COPLACANA - Orgulho do Agro · Piracicaba, São Paulo, Brasil</p>
+  <p class="rel"><b>N-1</b> — diretoria de linha dentro do P&amp;L do país (reporte direto provável)</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Venda do que a originação e a planta entregam: meta comercial, cliente e preço.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Diretoria de linha respondendo direto a ele: demanda e cobrança na mesma mesa.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos na empresa junto com ele — estava lá quando ele era Diretor Presidente.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Entrevista · 4692 Combio Energia · originado por Luiz Gustavo Mariano.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Convivência curta, de 2.5 anos.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Diretor de Negócios | Coplacana (jan/2021–o momento) · Diretor Comercial | Coplacana (abr/2018–dez/2020) · Gerente de Suprimentos (jan/2016–mar/2018)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 38 · convívio 5.0 · senioridade 12 · Flow 12 · acesso 8 = <b>69.4</b></p>
+  </details>
+ </div>
+</article><article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>AD</i></span>
+  <div class="pos">2<em>na fila</em></div>
+  <div class="bd">C<em>49.0</em><span class="meter"><i style="width:49%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/andreluiz-delgado/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>André Luiz Delgado <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente de Filial · Jataí, Goiás, Brasil</p>
+  <p class="rel"><b>N-3</b> — gerência regional/planta dentro da cadeia</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Venda do que a originação e a planta entregam: meta comercial, cliente e preço.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Gerência regional, dois a três degraus abaixo: chegava a ele pelo diretor da área.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos na empresa junto com ele — estava lá quando ele era Diretor Presidente.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Entrevista · 4692 Combio Energia · originado por Luiz Gustavo Mariano.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Convivência curta, de 2.5 anos.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de Negócios de Filial (nov/2023–o momento) · Consultor Técnico de Vendas (ago/2019–nov/2023)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 22 · convívio 5.0 · senioridade 6 · Flow 12 · acesso 8 = <b>49.0</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>LR</i></span>
+  <div class="pos">3<em>na fila</em></div>
+  <div class="bd">D<em>30.5</em><span class="meter"><i style="width:30%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/leandro-ribeiro-01084a57/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Leandro Ribeiro <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Coordenador de Crédito na COPLACANA - Orgulho do Agro · Piracicaba, São Paulo, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos na empresa junto com ele — estava lá quando ele era Diretor Presidente.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4960 Fertilizantes Tepeyac · originado por Luiz Gustavo Mariano.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Coordenador de crédito (jul/2022–o momento) · Analista Crédito III (jun/2021–jun/2022) · Analista Financeiro - PL (jan/2021–mai/2021) · Analista Financeiro - JR (mai/2018–dez/2020) · Assistente financeiro (jul/2016–abr/2018) · Auxiliar administrativo (jan/2015–jun/2016)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 5.0 · senioridade 3 · Flow 7 · acesso 8 = <b>30.5</b></p>
+  </details>
+ </div>
+</article>
+</section><section class="tri" id="t-castrolanda" hidden>
+ <div class="alvo">
+  <div class="eb">Alvo · cargo mais alto encontrado</div>
+  <h3>Seung Hyun Lee</h3>
+  <p class="role">Diretor Executivo (CEO - principal executivo contratado) · Castrolanda</p>
+  <div class="links row"><a class="lnk li" href="https://www.linkedin.com/in/seungleebrazil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+  <p class="fonte">Histórico datado a partir de: LinkedIn (perfil lido em 25/08/2026)</p>
+  <ul class="tl"><li><b>Diretor Executivo</b> — Castrolanda Cooperativa Agroindustrial <span>(mar/2020 – o momento)</span></li><li><b>Partner Director</b> — Symnetics <span>(mai/2005 – mar/2020)</span></li><li><b>Co-founder</b> — Fortschritt Consulting <span>(jul/2002 – mai/2005)</span></li><li><b>Senior Consultant</b> — Roland Berger Strategy Consultants <span>(mai/2000 – jun/2002)</span></li></ul>
+  
+  <div class="kpis mini"><div class="kpi"><b>1</b><span>faixa C</span></div><div class="kpi"><b>2</b><span>faixa D</span></div><div class="kpi"><b>3</b><span>canais</span></div></div>
+ </div>
+ <p class="best"><span class="rot">Ligar primeiro</span><b>Alessandra De Paula Souza</b><span class="det">Diretora Jurídica - Compliance / Certificação DPO Exin/ M&amp;A/ Compliance/ Relações Sindicais / Societário Cia Aberta Participante do Programa Mulheres na Governança (2026 ). Board member. Conselho Consultivo. · faixa C, 42.9 pontos</span></p>
+ 
+ <article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>AS</i></span>
+  <div class="pos">1<em>na fila</em></div>
+  <div class="bd">C<em>42.9</em><span class="meter"><i style="width:43%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/alessandra-de-paula-souza-20a7a216" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Alessandra De Paula Souza <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Diretora Jurídica - Compliance / Certificação DPO Exin/ M&amp;A/ Compliance/ Relações Sindicais / Societário Cia Aberta Participante do Programa Mulheres na Governança (2026 ). Board member. Conselho Consultivo.</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Contrato de compra e de exportação — o papel que sustenta a operação.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos na empresa junto com ele — estava lá quando ele era Diretor Executivo.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Shortlist · 441 Restaurant Brands International · originado por Luiz Gustavo Mariano.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Head legal (nov/2021–jan/2024)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Castrolanda (nov/2021 a jan/2024). Hoje: Diretora jurídica e de Compliance - Arlequim Technologies; Gerente Juridico e de Compliance - Cia. Hering. Localidade declarada: Curitiba, Paraná, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 4.3 · senioridade 9 · Flow 17 · acesso 6 = <b>42.9</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>RA</i></span>
+  <div class="pos">2<em>na fila</em></div>
+  <div class="bd">D<em>39.8</em><span class="meter"><i style="width:40%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/reciane-horne-correia-tonon-alves-54750127" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Reciane Horne Correia Tonon Alves <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Pessoas | Processos | Melhoria Contínua | Mãe da Julia e do Rafael · Carambeí, Paraná, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>A gente do time dele: headcount, sucessão e avaliação de quem reporta a ele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>6 anos na empresa junto com ele — estava lá quando ele era Diretor Executivo.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 1425 Grupo Fernando Ribas Taques · originado por Camila Junqueira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente Executiva de CSC (jan/2024–o momento) · Gerente de Desenvolvimento Humano Organizacional (mai/2023–jan/2024) · Supervisora do Escritorio de Processos (jun/2020–jul/2023) · Analista de Processos e Qualidade (jan/2019–jun/2020) · Analista de Estratégia e Processos (jan/2018–jan/2019) · Analista de Sistema de Gestão Integrado - SGI (mar/2016–dez/2017) · Analista de Controle de Qualidade (jan/2012–mar/2016)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CARGO_MUDOU.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 13.0 · senioridade 6 · Flow 6 · acesso 8 = <b>39.8</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>OS</i></span>
+  <div class="pos">3<em>na fila</em></div>
+  <div class="bd">D<em>33.8</em><span class="meter"><i style="width:34%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/odivanysales" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Odivany Sales <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Diretor Senai PR | Superintendente Corporativo Sistema FIEP | Board Member</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>4 anos na empresa junto com ele — estava lá quando ele era Diretor Executivo.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 1385 FS Bioenergia · originado por Igor Schultz.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente Executivo de CSC (Centro de Serviços Compartilhados) (mai/2018–dez/2023)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Castrolanda (mai/2018 a dez/2023). Hoje: Diretor Senai - Sistema Fiep; Superintendente Corporativo - Sistema Fiep; Conselheiro (membro do conselho de patrocinadores) - PREVISC - PREVIDÊNCIA COMPLEMENTAR; Professor universitário - Universidades diversas. Localidade declarada: Curitiba, Paraná, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 7.5 · senioridade 6 · Flow 7 · acesso 6 = <b>33.8</b></p>
+  </details>
+ </div>
+</article>
+</section><section class="tri" id="t-frisia" hidden>
+ <div class="alvo">
+  <div class="eb">Alvo · cargo mais alto encontrado</div>
+  <h3>Geraldo Slob</h3>
+  <p class="role">Presidente do Conselho de Administracao · Frísia</p>
+  <div class="links row"><a class="lnk web" href="https://paranacooperativo.coop.br/noticias-governanca/em-assembleia-que-comemora-o-centenario-frisia-anuncia-novo-conselho-de-administracao" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 100 18 9 9 0 000-18zM3.6 9h16.8M3.6 15h16.8M12 3c2.5 2.4 3.8 5.4 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3z"/></svg> Fonte oficial</a></div>
+  <p class="fonte">Histórico datado a partir de: Parana Cooperativo / Sistema Ocepar (replica do release oficial da Frisia, AGO do centenario 22/02/2025)</p>
+  <ul class="tl"><li><b>Presidente do Conselho de Administracao (mandato 2025-2027)</b> — Frisia <span>(fev/2025 – 2027)</span></li><li><b>Vice-presidente de Agricultura</b> — Frisia <span>(ano nao informado pela fonte – 2025)</span></li><li><b>Membro do Conselho de Administracao</b> — Frisia <span>(2019 – o momento)</span></li><li><b>Comite Agricola e Conselho Fiscal</b> — Frisia <span>(anos nao informados – anos nao informados)</span></li><li><b>Cooperado na atividade agricola</b> — Frisia <span>(dez/1978 – o momento)</span></li></ul>
+  <p class="aviso">Cooperado desde dez/1978, mas no Conselho de Administracao desde 2019 - usei 2019 como entrada porque e a presenca documentada na governanca. Principal executivo contratado da Frisia e Mario Dykstra, Superintendente (no cargo pelo menos desde ago/2023).</p>
+  <div class="kpis mini"><div class="kpi"><b>2</b><span>faixa D</span></div><div class="kpi"><b>2</b><span>canais</span></div></div>
+ </div>
+ <p class="best"><span class="rot">Ligar primeiro</span><b>Tiago Klaus</b><span class="det">Gerente Executivo Administrativo Financeiro · faixa D, 35.3 pontos</span></p>
+ 
+ <article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>TK</i></span>
+  <div class="pos">1<em>na fila</em></div>
+  <div class="bd">D<em>35.3</em><span class="meter"><i style="width:35%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/tiago-klaus" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Tiago Klaus <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente Executivo Administrativo Financeiro · Carambeí, Paraná, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>O número dele: fechamento, forecast e orçamento da operação que ele comanda.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos na empresa junto com ele — estava lá quando ele era Presidente do Conselho de Administracao.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4721 Holambra Cooperativa Agroindustrial · originado por Bernardo Cavour.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente Executivo Administrativo Financeiro (ago/2024–o momento)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 4.1 · senioridade 9 · Flow 7 · acesso 8 = <b>35.3</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>TT</i></span>
+  <div class="pos">2<em>na fila</em></div>
+  <div class="bd">D<em>34.9</em><span class="meter"><i style="width:35%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/tatianatigges" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Tatiana Tigges <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Executiva de Recursos Humanos | Mentoria de Carreira e Liderança | Especialista em RH Estratégico, Desenvolvimento Humano e Organizacional</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>A gente do time dele: headcount, sucessão e avaliação de quem reporta a ele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>5 anos na empresa junto com ele — estava lá quando ele era Presidente do Conselho de Administracao.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 1425 Grupo Fernando Ribas Taques · originado por Camila Junqueira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente Executiva de Pessoas e Marketing (jun/2024–set/2025) · Gerente Executiva de Gestão de Pessoas (nov/2020–set/2025)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Frísia (nov/2020 a set/2025). Hoje: Diretora de projetos - PROPOSITO Human Capital Solutions. Localidade declarada: Curitiba e Região.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 9.7 · senioridade 6 · Flow 6 · acesso 6 = <b>34.9</b></p>
+  </details>
+ </div>
+</article>
+</section><section class="tri" id="t-integrada" hidden>
+ <div class="alvo">
+  <div class="eb">Alvo · cargo mais alto encontrado</div>
+  <h3>Joao Francisco Sanches Filho</h3>
+  <p class="role">Diretor-Presidente · Integrada</p>
+  <div class="links row"><a class="lnk web" href="https://www.paranacooperativo.coop.br/noticias-governanca/assembleia-geral-ordinaria-2026-elege-nova-diretoria-da-integrada-1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 100 18 9 9 0 000-18zM3.6 9h16.8M3.6 15h16.8M12 3c2.5 2.4 3.8 5.4 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3z"/></svg> Fonte oficial</a></div>
+  <p class="fonte">Histórico datado a partir de: Parana Cooperativo / Sistema Ocepar - 30a AGO da Integrada, 12/03/2026 (site da Integrada bloqueia leitura automatizada)</p>
+  <ul class="tl"><li><b>Diretor-Presidente (eleito na 30a AGO, 12/03/2026)</b> — Integrada <span>(mar/2026 – o momento)</span></li><li><b>Diretor Vice-Presidente</b> — Integrada <span>(ano de inicio nao encontrado – mar/2026)</span></li><li><b>Diretoria da Ocepar</b> — Ocepar <span>(ano nao confirmado – nao informado)</span></li></ul>
+  <p class="aviso">Dirigente eleito (cooperado), nao executivo contratado - a gestao do dia a dia fica com a superintendencia (Haroldo Polizel, superintendente geral). O ano de inicio da vice-presidencia nao foi encontrado, entao o convivio aqui e conservador.</p>
+  <div class="kpis mini"><div class="kpi"><b>2</b><span>faixa D</span></div><div class="kpi"><b>2</b><span>canais</span></div></div>
+ </div>
+ <p class="best"><span class="rot">Ligar primeiro</span><b>Cleverson Navarro Alves</b><span class="det">Gerente Industrial · faixa D, 37.0 pontos</span></p>
+ 
+ <article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>CA</i></span>
+  <div class="pos">1<em>na fila</em></div>
+  <div class="bd">D<em>37.0</em><span class="meter"><i style="width:37%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/cleverson-navarro-alves" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Cleverson Navarro Alves <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente Industrial · Andirá, Paraná, Brasil</p>
+  <p class="rel"><b>N-3</b> — gerência regional/planta dentro da cadeia</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>A planta onde o produto dele é feito: margem, capacidade e parada.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Gerência regional, dois a três degraus abaixo: chegava a ele pelo diretor da área.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>Menos de um ano de sobreposição.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Parou no Mapeamento · 465 Bunge · originado por Brunna Baggio Garcia Silveira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>A Flow só fez Mapeamento: não há relação construída para puxar o assunto.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente industrial (set/2022–o momento)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 22 · convívio 0.9 · senioridade 6 · Flow 3 · acesso 8 = <b>37.0</b></p>
+  </details>
+ </div>
+</article><article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>TR</i></span>
+  <div class="pos">2<em>na fila</em></div>
+  <div class="bd">D<em>28.6</em><span class="meter"><i style="width:29%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/tatiana-rumiato-3584a956" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Tatiana Rumiato <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente de Recursos Humanos na Integrada Cooperativa Agroindustrial · Londrina, Paraná, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>A gente do time dele: headcount, sucessão e avaliação de quem reporta a ele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>Menos de um ano de sobreposição.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 1425 Grupo Fernando Ribas Taques · originado por Camila Junqueira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de Recursos Humanos (jul/2019–o momento) · Supervisora de Recursos Humanos (nov/2017–jul/2019)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 0.9 · senioridade 6 · Flow 6 · acesso 8 = <b>28.6</b></p>
+  </details>
+ </div>
+</article>
+</section><section class="tri" id="t-coopavel" hidden>
+ <div class="alvo">
+  <div class="eb">Alvo · cargo mais alto encontrado</div>
+  <h3>Dilvo Grolli</h3>
+  <p class="role">Diretor-Presidente e Presidente do Conselho de Administracao · Coopavel</p>
+  <div class="links row"><a class="lnk li" href="https://www.linkedin.com/in/dilvo-grolli-b616b1201/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+  <p class="fonte">Histórico datado a partir de: LinkedIn (perfil lido em 25/08/2026)</p>
+  <ul class="tl"><li><b>Diretor</b> — Coopavel <span>(mai/1986 – o momento)</span></li></ul>
+  
+  <div class="kpis mini"><div class="kpi"><b>1</b><span>faixa C</span></div><div class="kpi"><b>1</b><span>canal</span></div></div>
+ </div>
+ <p class="best"><span class="rot">Ligar primeiro</span><b>Aguinel Waclawovsky</b><span class="det">Gerente de Recursos Humanos Coopavel · faixa C, 50.0 pontos</span></p>
+ 
+ <article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>AW</i></span>
+  <div class="pos">1<em>na fila</em></div>
+  <div class="bd">C<em>50.0</em><span class="meter"><i style="width:50%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/aguinel-waclawovsky-182a68136" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Aguinel Waclawovsky <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente de Recursos Humanos Coopavel · Cascavel, Paraná, Brasil</p>
+  <p class="rel"><b>Fora da cadeia</b> — função corporativa, não está na linha de negócio</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>A gente do time dele: headcount, sucessão e avaliação de quem reporta a ele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Função corporativa de apoio: contato pontual, por projeto.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>23 anos na empresa junto com ele — estava lá quando ele era Diretor-Presidente.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 1425 Grupo Fernando Ribas Taques · originado por Camila Junqueira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Função corporativa, fora da linha de negócio dele — pode não ter intimidade de rotina.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de RH (fev/2004–o momento)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 10 · convívio 24.0 · senioridade 6 · Flow 6 · acesso 8 = <b>50.0</b></p>
+  </details>
+ </div>
+</article>
+</section><section class="tri" id="t-agraria" hidden>
+ <div class="alvo">
+  <div class="eb">Alvo · cargo mais alto encontrado</div>
+  <h3>Adam Stemmer</h3>
+  <p class="role">Diretor Presidente / Superintendente · Agrária</p>
+  <div class="links row"><a class="lnk li" href="https://www.linkedin.com/in/adam-stemmer-555615232" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+  <p class="fonte">Histórico datado a partir de: LinkedIn (perfil lido em 25/08/2026)</p>
+  <ul class="tl"><li><b>Diretor Presidente</b> — Cooperativa Agraria Agroindustrial <span>(mar/2023 – o momento)</span></li><li><b>Superintendente</b> — Cooperativa Agraria Agroindustrial <span>(abr/2023 – sem data fim na pagina)</span></li></ul>
+  
+  <div class="kpis mini"><div class="kpi"><b>1</b><span>faixa D</span></div><div class="kpi"><b>1</b><span>canal</span></div></div>
+ </div>
+ <p class="best"><span class="rot">Ligar primeiro</span><b>Roberto Sandoli Junior</b><span class="det">Commodities Specialist | Procurement | Wheat Barley &amp; Malt | Physical trader · faixa D, 34.2 pontos</span></p>
+ 
+ <article class="ch d" data-faixa="D">
+ <div class="idcol">
+  <span class="av fb"><i>RJ</i></span>
+  <div class="pos">1<em>na fila</em></div>
+  <div class="bd">D<em>34.2</em><span class="meter"><i style="width:34%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/roberto-sandoli-junior-cea-6778aa22" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Roberto Sandoli Junior <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Commodities Specialist | Procurement | Wheat Barley &amp; Malt | Physical trader · Guarapuava, Paraná, Brasil</p>
+  <p class="rel"><b>N-4</b> — coordenação/analista dentro da cadeia</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Função de apoio ao negócio dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Coordenação, longe do nível dele.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>3 anos na empresa junto com ele — estava lá quando ele era Superintendente.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 646 Raízen · originado por Saulo dos Santos.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Convivência curta, de 3.0 anos.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Commodity Specialist | Wheat &amp; Barley (set/2023–o momento)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 13 · convívio 6.0 · senioridade 3 · Flow 7 · acesso 8 = <b>34.2</b></p>
+  </details>
+ </div>
+</article>
+</section><section class="tri" id="t-comigo" hidden>
+ <div class="alvo">
+  <div class="eb">Alvo · cargo mais alto encontrado</div>
+  <h3>Dourivan Cruvinel de Souza</h3>
+  <p class="role">Presidente Executivo (CEO) · Comigo</p>
+  <div class="links row"><a class="lnk web" href="https://comigo.coop.br/wp-content/uploads/2023/04/Relatorio-De-Balanco-COMIGO-2022.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 100 18 9 9 0 000-18zM3.6 9h16.8M3.6 15h16.8M12 3c2.5 2.4 3.8 5.4 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3z"/></svg> Fonte oficial</a></div>
+  <p class="fonte">Histórico datado a partir de: Relatorio/Balanco COMIGO 2022 (AGO 18/03/2023) + site oficial Comigo (28/06/2023)</p>
+  <ul class="tl"><li><b>Presidente Executivo (1a aparicao oficial no cargo: 28/06/2023)</b> — Comigo <span>(2023 – o momento)</span></li><li><b>Vice-Presidente Administrativo-Financeiro</b> — Comigo <span>(ano de inicio nao informado – 2022/2023)</span></li><li><b>Conselheiro fiscal e conselheiro de administracao (14 anos, sem datas na fonte)</b> — Comigo <span>(sem data na fonte – antes do cargo executivo)</span></li></ul>
+  <p class="aviso">O ano exato de posse nao foi confirmado por fonte direta: em out/2022 e no balanco de 2022 ele ainda era VP Administrativo-Financeiro, e aparece como presidente executivo em 28/06/2023. Os 14 anos de conselho nao tem datas, entao o convivio calculado aqui e conservador (subestima).</p>
+  <div class="kpis mini"><div class="kpi"><b>1</b><span>faixa C</span></div><div class="kpi"><b>1</b><span>canal</span></div></div>
+ </div>
+ <p class="best"><span class="rot">Ligar primeiro</span><b>Gustavo Tavares Barbosa</b><span class="det">Gerente Producao Sementes Soja · faixa C, 49.8 pontos</span></p>
+ 
+ <article class="ch c" data-faixa="C">
+ <div class="idcol">
+  <span class="av fb"><i>GB</i></span>
+  <div class="pos">1<em>na fila</em></div>
+  <div class="bd">C<em>49.8</em><span class="meter"><i style="width:50%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/gustavo-tavares-barbosa-2a43b8152" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Gustavo Tavares Barbosa <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente Producao Sementes Soja</p>
+  <p class="rel"><b>N-3</b> — gerência regional/planta dentro da cadeia</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Originação, o insumo do P&amp;L dele: quanto entra do produtor e a que prêmio.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Gerência regional, dois a três degraus abaixo: chegava a ele pelo diretor da área.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos na empresa junto com ele — estava lá quando ele era Presidente Executivo.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Shortlist · 4128 Sementes Jotabasso · originado por Camila Junqueira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Já saiu da empresa: ajuda na franqueza, atrapalha no acesso interno.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente Producao Sementes Soja (dez/2021–dez/2024)</p><p><b>Situação:</b> Ex-colaborador em outra empresa — costuma falar com mais liberdade</p><p><b>Validação:</b> Validado 25/08/2026: saiu da Comigo (dez/2021 a dez/2024). Hoje: Gerente Producao Sementes Soja - Cereal Ouro. Localidade declarada: Rio Verde, Goias, Brasil.</p>
+   <p><b>Pontos:</b> cadeia 22 · convívio 3.8 · senioridade 6 · Flow 16 · acesso 6 = <b>49.8</b></p>
+  </details>
+ </div>
+</article>
+</section><section class="tri" id="t-cotrijal" hidden>
+ <div class="alvo">
+  <div class="eb">Alvo · cargo mais alto encontrado</div>
+  <h3>Nei Cesar Manica</h3>
+  <p class="role">Presidente (Conselho de Administracao / Diretoria Executiva) · Cotrijal</p>
+  <div class="links row"><a class="lnk web" href="https://www.cotrijal.com.br/noticias.php?news_id=488" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 100 18 9 9 0 000-18zM3.6 9h16.8M3.6 15h16.8M12 3c2.5 2.4 3.8 5.4 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3z"/></svg> Fonte oficial</a></div>
+  <p class="fonte">Histórico datado a partir de: Site oficial Cotrijal (noticia news_id=488) + verbete Fonte/UFSM</p>
+  <ul class="tl"><li><b>Presidente</b> — Cotrijal <span>(1995 – o momento)</span></li><li><b>Membro da diretoria administrativa e financeira</b> — Cotrijal <span>(1989 – 1995)</span></li><li><b>Carreira interna desde o ingresso na cooperativa</b> — Cotrijal <span>(1972 – 1989)</span></li><li><b>Fundador e presidente da Expodireto</b> — Cotrijal <span>(2000 – o momento)</span></li></ul>
+  <p class="aviso">54 anos de Cotrijal. Dirigente de carreira interna, nao produtor cooperado - nenhuma fonte lida afirma propriedade rural. Prazo do mandato atual nao e declarado na pagina de governanca.</p>
+  <div class="kpis mini"><div class="kpi"><b>1</b><span>faixa B</span></div><div class="kpi"><b>1</b><span>canal</span></div></div>
+ </div>
+ <p class="best"><span class="rot">Ligar primeiro</span><b>Marcela Schiochet</b><span class="det">Gerente de Produção de Sementes · faixa B, 62.0 pontos</span></p>
+ 
+ <article class="ch b" data-faixa="B">
+ <div class="idcol">
+  <span class="av fb"><i>MS</i></span>
+  <div class="pos">1<em>na fila</em></div>
+  <div class="bd">B<em>62.0</em><span class="meter"><i style="width:62%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://linkedin.com/in/marcela-s-lange-schiochet-05a79a7a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Marcela Schiochet <span class="tag ok">validado 25/08</span></h3>
+  <p class="role">Gerente de Produção de Sementes · Não-Me-Toque, Rio Grande do Sul, Brasil</p>
+  <p class="rel"><b>N-3</b> — gerência regional/planta dentro da cadeia</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Originação, o insumo do P&amp;L dele: quanto entra do produtor e a que prêmio.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Gerência regional, dois a três degraus abaixo: chegava a ele pelo diretor da área.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>13 anos na empresa junto com ele — estava lá quando ele era Presidente.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4709 Kraft Heinz · originado por Saulo dos Santos.</dd></div>
+   
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos na cooperativa:</b> Gerente de Produção de Sementes (mar/2023–o momento) · Coordenadora Produção de Sementes RT (jul/2022–mar/2023) · Responsável técnica (jul/2018–jun/2022) · Engenheira Agrônoma (mar/2014–jul/2018) · Estagiária de agronomia (jul/2013–nov/2013)</p><p><b>Situação:</b> Na empresa, confirmado no perfil</p><p><b>Validação:</b> Validado 25/08/2026 na pagina do LinkedIn: CONFIRMADO.</p>
+   <p><b>Pontos:</b> cadeia 22 · convívio 24.0 · senioridade 6 · Flow 7 · acesso 8 = <b>62.0</b></p>
+  </details>
+ </div>
+</article>
+</section>
+<div class="notes">
+<h3>Como ler isso</h3>
+<ul>
+<li><b>O score ordena, as frases são o que se fala.</b> Cinco eixos — cadeia de reporte (38), convívio
+(27), senioridade (15), relação com a Flow (20) e acessibilidade hoje (8) — somam no máximo 108 e são
+normalizados para 0–100. Faixas: A+ ≥ 80, A 70–79, B 55–69, C 40–54, D &lt; 40.</li>
+<li><b>Cadeia de reporte é inferência.</b> N-1, N-2 e "par de comitê" saem do título do cargo, não de
+organograma publicado — cooperativa raramente divulga estrutura abaixo da diretoria.</li>
+<li><b>Convívio é oportunidade de contato, não intimidade.</b> Anos na mesma empresa significam que
+houve chance de conversa, não que existe amizade. Isso muda o jeito de pedir a apresentação.</li>
+<li><b>O motor de score foi escrito para multinacional; o texto foi traduzido para cooperativa.</b>
+Onde a especificação dizia "linha global" e "comitê local", o material diz <b>função corporativa</b> e
+<b>comitê de diretoria</b>. Só o texto mudou — a pontuação é a mesma. E o vocabulário brasileiro que o
+motor não conhecia foi mapeado: "gestão de pessoas" e "DHO" contam como RH, "CSC" como função
+administrativa, "filial", "unidade de negócio" e "diretor de negócios" como linha comercial,
+"produção de sementes" e "assistência técnica" como agrícola. Seis pessoas mudaram de classificação
+com isso — o detalhe está na aba Metodologia do Excel.</li>
+<li><b>Quem saiu continua na fila.</b> Ex-colega não é contato interno, mas costuma falar com mais
+liberdade — o cartão diz quando saiu e para onde foi.</li>
+<li><b>Todas as 54 pessoas da fila foram validadas no LinkedIn</b> em 25/08/2026, com o histórico de
+cargos datado lido na página. Não há nenhuma linha com convívio estimado.</li>
+<li><b>O título é limpo antes de classificar.</b> O headline do LinkedIn costuma trazer o nome da
+empresa — e a palavra "AGROINDUSTRIAL" fazia o motor ler um gerente de RH como se fosse da linha
+industrial. O nome da cooperativa sai do título antes da classificação; o título que aparece no
+cartão continua sendo o original.</li>
+<li><b>10 cooperativas ficaram fora deste material</b> porque não têm ninguém da base da Flow:
+Capal, Coagril, Coagru, Coasul, Cooperalfa, Cooxupé, Copagril, Coplana, Holambra (os dois nomes que
+apareceram eram da Veiling Holambra, outra pessoa jurídica) e Lar. Não há triangulação possível por
+essa via — o caminho lá é abordagem direta.</li>
+<li><b>Vocabulário da casa:</b> o IMUA grava SCREENINGS, mas a etapa se chama <b>Prévia</b>.
+MAPPING = Mapeamento, INTERVIEWS = Entrevista.</li>
+<li><b>Sem foto é normal.</b> A cobertura de foto na base é de cerca de 44%, e o host das imagens está
+bloqueado neste ambiente — por isso todos aparecem com monograma.</li>
+</ul>
+</div>
+<footer>FLOW Executive Finders · triangulação a partir da view BI_VIWES.c2c (somente leitura) ·
+alvos e histórico datado em LinkedIn e fontes oficiais citadas em cada cartão</footer>
+</div>
+<script>
+var tabs=[].slice.call(document.querySelectorAll('.tab')),secs=[].slice.call(document.querySelectorAll('.tri'));
+function show(id){secs.forEach(function(s){s.hidden=(s.id!==id)});
+ tabs.forEach(function(t){t.setAttribute('aria-pressed',String(t.dataset.t===id))});
+ var s=document.getElementById('seltri');if(s&&s.value!==id)s.value=id;
+ window.scrollTo({top:0,behavior:'smooth'})}
+tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.t)})});
+var seltri=document.getElementById('seltri');
+if(seltri){seltri.addEventListener('change',function(){show(seltri.value)})}
+show(secs[0].id);
+var bars=[].slice.call(document.querySelectorAll('.bar'));
+bars.forEach(function(bar){
+  var sec=bar.closest('.tri'),chs=[].slice.call(sec.querySelectorAll('.ch')),
+      pills=[].slice.call(bar.querySelectorAll('.pill')),cnt=bar.querySelector('.count');
+  function apply(){
+    var on=pills.filter(function(p){return p.getAttribute('aria-pressed')==='true'})
+                .map(function(p){return p.dataset.f});
+    var n=0;
+    chs.forEach(function(c){var ok=on.indexOf(c.dataset.faixa)>-1;c.hidden=!ok;if(ok)n++});
+    cnt.textContent=n+(n===1?' canal visível':' canais visíveis');
+  }
+  pills.forEach(function(p){p.addEventListener('click',function(){
+    p.setAttribute('aria-pressed',p.getAttribute('aria-pressed')==='true'?'false':'true');apply()})});
+  apply();
+});
+</script></body></html>

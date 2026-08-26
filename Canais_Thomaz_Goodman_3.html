@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canais para Thomaz F. Pompeo de Camargo</title><style>
+:root{--gold:#F5A800;--goldT:#B26A00;--wash:#FFF6E0;--wash2:#FFFBF0;--paper:#FFFFFF;
+--soft:#FAFAFB;--page:#F4F5F7;--line:#E5E7EB;--lineS:#D5D8DD;--tx:#1F2328;--tx2:#4B5158;
+--tx3:#7A828C;--danger:#C62828;--li:#0A66C2;--hs:#B8420F;
+--s1:4px;--s2:8px;--s3:14px;--s4:20px;--s5:32px;--s6:56px;--rad:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--page);color:var(--tx);font-family:'Segoe UI',-apple-system,Roboto,Arial,sans-serif;
+font-size:14.5px;line-height:1.6}
+.w{max-width:920px;margin:0 auto;padding:0 22px 56px}
+header.top{background:var(--paper);border-bottom:1px solid var(--line);padding:44px 22px 26px}
+header .in{max-width:920px;margin:0 auto}
+.eb{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--tx3);margin-bottom:9px}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.2;letter-spacing:-.4px;margin-bottom:5px}
+.dek{color:var(--tx2);font-size:13px}
+.kpis{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.kpi b{display:block;font-size:19px;line-height:1.2}
+.kpi span{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--tx3)}
+h2{font-size:20px;margin:var(--s6) 0 var(--s3);letter-spacing:-.2px}
+h2 em{font-style:normal;color:var(--tx3);font-size:13px;font-weight:400;margin-left:var(--s2)}
+.lead{color:var(--tx2);margin-bottom:var(--s4);max-width:64ch}
+.alvo{background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);padding:var(--s4)}
+.alvo h3{font-size:18px}.alvo .role{color:var(--tx2);font-size:13px;margin-bottom:var(--s3)}
+.tl{list-style:none;border-left:2px solid var(--line);padding-left:var(--s3)}
+.tl li{font-size:13px;color:var(--tx2);padding:3px 0}.tl b{color:var(--tx)}
+.bar{position:sticky;top:0;z-index:30;background:rgba(244,245,247,.94);backdrop-filter:blur(8px);
+padding:var(--s2) 0;margin:var(--s4) 0 var(--s3);display:flex;gap:var(--s2);flex-wrap:wrap;
+align-items:center;border-bottom:1px solid var(--line)}
+.bar input{flex:1 1 240px;background:var(--paper);border:1px solid var(--lineS);border-radius:8px;
+padding:9px 12px;font:inherit;font-size:13px;color:var(--tx)}
+.pill{background:var(--paper);border:1px solid var(--lineS);border-radius:8px;padding:8px 12px;
+font:inherit;font-size:13px;color:var(--tx2);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#fff}
+.pill:focus-visible{outline:2px solid var(--goldT);outline-offset:2px}
+.count{font-size:13px;color:var(--tx3);margin-left:auto}
+.ch{display:grid;grid-template-columns:104px 1fr;background:var(--paper);border:1px solid var(--line);
+border-left:4px solid #D9BE6A;border-radius:var(--rad);margin-bottom:var(--s3);
+box-shadow:0 1px 2px rgba(16,24,40,.05);overflow:hidden;scroll-margin-top:64px}
+.ch.aplus{border-left-color:var(--gold)}
+.idcol{background:var(--soft);border-right:1px solid var(--line);padding:var(--s3) var(--s2);
+text-align:center;display:flex;flex-direction:column;gap:var(--s2);align-items:center}
+.av{position:relative;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--wash);
+border:1px solid var(--line);display:block;flex:0 0 auto;padding:0}
+button.av{cursor:default}
+button.av.zoom{cursor:zoom-in}
+button.av.zoom:hover{box-shadow:0 0 0 3px var(--wash),0 0 0 4px var(--gold)}
+button.av.zoom:focus-visible{outline:2px solid var(--goldT);outline-offset:2px}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(20,22,26,.82);backdrop-filter:blur(3px);
+display:none;align-items:center;justify-content:center;padding:24px}
+#lb.on{display:flex}
+#lb figure{background:var(--paper);border-radius:14px;padding:12px;max-width:min(92vw,460px);
+box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#lb img{display:block;width:100%;height:auto;border-radius:8px;background:var(--soft)}
+#lb figcaption{font-size:13px;color:var(--tx2);text-align:center;padding:10px 4px 2px}
+#lb .x{position:absolute;top:16px;right:20px;background:var(--paper);border:1px solid var(--lineS);
+border-radius:8px;padding:6px 11px;font:inherit;font-size:13px;font-weight:700;color:var(--tx2);cursor:pointer}
+.av img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+.av i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;
+font-weight:700;font-size:17px;color:var(--goldT);z-index:0}
+.av.fb{background:var(--wash)}
+.pos{font-size:19px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.pos em{display:block;font-style:normal;font-size:9.5px;color:var(--tx3);letter-spacing:.5px;
+margin-top:2px;text-transform:uppercase}
+.bd{border:1.5px solid var(--goldT);color:var(--goldT);border-radius:7px;padding:2px 0;width:100%;
+font-weight:700;font-size:13px;line-height:1.25}
+.ch.a .bd{border-color:#8A6D1F;color:#8A6D1F}
+.bd em{display:block;font-style:normal;font-size:11px;font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
+.meter{display:block;height:3px;background:#EFEFEF;border-radius:2px;margin:4px 5px 1px}
+.meter i{display:block;height:100%;background:var(--gold);border-radius:2px}
+.ch.a .meter i{background:#D9BE6A}
+.links{display:flex;flex-direction:column;gap:5px;width:100%}
+.lnk{display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border:1px solid;
+border-radius:7px;padding:5px 4px;font-size:10.5px;font-weight:700}
+.lnk.li{color:#08519C;border-color:#BBD6F5;background:#F2F7FD}
+.lnk.hs{color:#A83E14;border-color:#F5CDBC;background:#FFF5F1}
+.body{padding:var(--s3) var(--s4)}
+.body h3{font-size:18px;letter-spacing:-.2px;line-height:1.3}
+.chip{display:inline-block;vertical-align:middle;font-size:10px;font-weight:700;text-transform:uppercase;
+letter-spacing:.9px;color:var(--tx3);border:1px solid var(--lineS);border-radius:20px;padding:2px 9px;margin-left:6px}
+.chip.in{color:var(--goldT);border-color:#E6C97A;background:var(--wash)}
+.chip.out{color:#8A2222;border-color:#F0C9C9;background:#FDF3F3}
+.body .role{font-size:13px;color:var(--tx2);margin-bottom:6px}
+.body .rel{font-size:12.5px;color:var(--tx2);background:var(--soft);border:1px solid var(--line);
+border-radius:7px;padding:7px 11px;margin-bottom:var(--s3)}
+.body .rel b{color:var(--goldT)}.ch.a .body .rel b{color:#7A6118}
+.facts{display:grid;gap:0}
+.fact{display:grid;grid-template-columns:82px 1fr;gap:var(--s3);align-items:baseline;padding:8px 0;
+border-bottom:1px solid #F1F2F4}
+.fact:last-child{border-bottom:0}
+.fact dt{font-size:10.5px;text-transform:uppercase;letter-spacing:1.1px;color:#6E767F;font-weight:700;padding-top:3px}
+.fact dd{font-size:14.5px}
+.fact.flow dd{color:var(--tx2)}
+.fact.warn dt{color:var(--danger)}.fact.warn dd{color:#7A2222}
+.more{margin-top:var(--s3);border-top:1px solid var(--line);padding-top:var(--s2)}
+.more summary{cursor:pointer;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--tx3);
+font-weight:700;list-style:none;display:inline-block;padding:4px 9px;border:1px solid var(--line);border-radius:6px}
+.more summary::-webkit-details-marker{display:none}
+.more summary:hover{background:var(--soft);color:var(--tx2)}
+.more p{font-size:13px;color:var(--tx2);margin-top:var(--s2)}.more b{color:var(--tx)}
+.notes{background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);padding:var(--s4);
+font-size:13px;color:var(--tx2);margin-top:var(--s5)}
+.notes li{margin:7px 0 7px 18px}.notes b{color:var(--tx)}
+footer{margin-top:var(--s5);font-size:11.5px;color:var(--tx3);text-align:center;line-height:1.7}
+.hide{display:none!important}
+@media(max-width:700px){.ch{grid-template-columns:1fr}
+.idcol{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);padding:var(--s2) var(--s3);
+gap:var(--s3);text-align:left}
+.av{width:40px;height:40px}.av i{font-size:14px}
+.pos{font-size:16px;display:flex;align-items:baseline;gap:5px}.pos em{display:inline;margin:0}
+.bd{width:auto;padding:2px 10px}.bd em{display:inline;margin-left:5px}.meter{display:none}
+.links{flex-direction:row;margin-left:auto;width:auto}.body{padding:var(--s3)}
+.fact{grid-template-columns:1fr;gap:2px}}
+@media print{body{background:#fff}.bar{display:none}.ch{break-inside:avoid;box-shadow:none}
+.more summary{display:none}}
+</style></head><body>
+<header class="top"><div class="in">
+ <div class="eb">Flow Executive Finders · Inteligência comercial</div>
+ <h1>Quem pode nos levar até Thomaz Pompeo de Camargo</h1>
+ <p class="dek">CEO — Goodman (logística, industrial e data centers) · levantamento de 24/ago/2026</p>
+ <div class="kpis">
+  <div class="kpi"><b>16</b><span>canais nesta lista</span></div>
+  <div class="kpi"><b>4</b><span>dentro da Goodman hoje</span></div>
+  <div class="kpi"><b>12</b><span>de fora da casa</span></div>
+  <div class="kpi"><b>4</b><span>saíram (validação)</span></div>
+  <div class="kpi"><b>43</b><span>avaliados no total</span></div>
+ </div>
+</div></header>
+<div class="w">
+<h2>O alvo</h2>
+<div class="alvo"><h3>Thomaz F. Pompeo de Camargo</h3>
+ <p class="role">CEO — Goodman (logística, industrial e data centers) — CEO da Goodman Brasil desde jul/2026 — dois meses de casa, 28 anos de carreira em real estate logístico e industrial. Atenção: no LinkedIn a experiência na Goodman aparece com fim em ago/2026 e o &quot;Sobre&quot; ainda o descreve como sócio da Austral — confirmar o vínculo antes de acionar.</p>
+ <ul class="tl"><li><b>jul/2026 – hoje</b> · CEO · Goodman — logística, industrial e data centers</li><li><b>jun/2023 – jun/2026</b> · Founder &amp; Managing Partner · Austral Real Estate</li><li><b>jan/2019 – jun/2023</b> · Founding Partner · BlueCap Asset Management</li><li><b>jan/2017 – jan/2019</b> · CEO da JV de logística · Macquarie Capital / RB Capital ORIX</li><li><b>fev/2010 – jan/2017</b> · Founding Partner &amp; Development Principal · RED Real Estate Development</li><li><b>jul/2008 – fev/2010</b> · Development Director · Bracor</li><li><b>fev/1998 – fev/2006</b> · Industrial/Logistics Services Manager · CBRE</li></ul>
+ <p style="margin-top:14px"><a class="lnk li" style="display:inline-flex;padding:6px 12px" href="https://www.linkedin.com/in/thomaz-f-pompeo-de-camargo-836672/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></p>
+</div>
+<h2>Os canais <em>do melhor para o pior</em></h2>
+<p class="lead">Lista validada perfil por perfil no LinkedIn em 24/ago/2026: três das sete pessoas que o CRM dava como Goodman já saíram, e a queda delas na fila é resultado disso. Cada bloco traz quatro linhas para ler em voz alta:
+<b>por que</b> a pessoa é bom canal, qual é o <b>canal</b> provável de conversa entre os dois, quanto tempo
+estiveram <b>juntos</b> e de onde a pessoa veio na <b>Flow</b> — projeto e etapa. Ressalva aparece só quando existe.</p>
+<div class="bar">
+ <input id="q" placeholder="Filtrar por nome, cargo ou empresa…" aria-label="Filtrar canais">
+ <button class="pill" data-f="Goodman" aria-pressed="false">Goodman hoje (7)</button><button class="pill" data-f="CBRE" aria-pressed="false">ex-CBRE (1998–2006) (6)</button><button class="pill" data-f="RB Capital / Macquarie" aria-pressed="false">ex-RB Capital / Macquarie (2017–2019) (3)</button>
+ <span class="count" id="count">16 canais</span>
+</div>
+<article class="ch a" id="marcelo-michalua" data-bloco="RB Capital / Macquarie">
+ <div class="idcol">
+  <span class="av fb"><i>MM</i></span>
+  <div class="pos">1<em>na fila</em></div>
+  <div class="bd">B<em>65.2</em><span class="meter"><i style="width:65%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/marcelo-michalua-91847020" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/244058685208" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Marcelo Michalua <span class="chip">ex-RB Capital / Macquarie (2017–2019)</span></h3>
+  <p class="role">Co-CEO &amp; Head of Distribution / IR · RB Asset · São Paulo, Brasil</p>
+  <p class="rel"><b>Acima dele na época</b> — sócio-fundador e CEO da casa que montou a JV que o Thomaz dirigiu</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Era o CEO da RB Capital, a casa que montou com a Macquarie a JV de logística que o Thomaz dirigiu. Foi quem o colocou naquela cadeira.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Ele reportava o veículo ao sócio gestor: comitê de investimento, resultado e captação passavam entre os dois.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos juntos na RB Capital, jan/2017–jan/2019, quando ele era CEO da JV de logística Macquarie Capital / RB Capital ORIX.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Entrevista · 1508 GCB Investimentos · originado por Luiz Gustavo Mariano.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Relação de 2017–2019; hoje está na RB Asset, sem ligação com a Goodman.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Founding Partner &amp; CEO da RB Capital (jan/2017–jan/2019)</p>
+   <p><b>Situação:</b> Não está na Goodman — ex-colega, fala com liberdade mas de fora</p>
+   <p><b>Validação de 24/ago/2026:</b> Confirmado · Co-CEO da RB Asset e Head of Distribution / IR desde jan/2022</p>
+   <p><b>Recência:</b> relação recente (3 a 10 anos) — o convívio entra no score multiplicado por 0.85</p>
+   <p><b>Pontos:</b> cadeia 34 · convívio 3.4 · senioridade
+      15 · Flow 12 · acesso 6 = <b>65.2</b></p>
+  </details>
+ </div>
+</article><article class="ch a" id="alexandre-segateli-bolsoni" data-bloco="CBRE">
+ <div class="idcol">
+  <button type="button" class="av zoom" data-full="https://storage.googleapis.com/ms-files/production/persons/original/a1a21637998a4df5b3d3c40c9ad5438f.png" data-nome="Alexandre Segateli Bolsoni" title="Clique para ampliar a foto" aria-label="Ampliar foto de Alexandre Segateli Bolsoni"><img src="https://storage.googleapis.com/ms-files/production/persons/original/a1a21637998a4df5b3d3c40c9ad5438f.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('fb');this.parentNode.classList.remove('zoom');this.remove()"><i>AB</i></button>
+  <div class="pos">2<em>na fila</em></div>
+  <div class="bd">B<em>63.5</em><span class="meter"><i style="width:64%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/alexandre-bolsoni-745a5a63" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/210415711593" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Alexandre Segateli Bolsoni <span class="chip">ex-CBRE (1998–2006)</span></h3>
+  <p class="role">Sócio (VBI Real Estate até nov/2024); perfil aponta Riviera Real Estate · Riviera Real Estate (a confirmar) · São Paulo, Brasil</p>
+  <p class="rel"><b>Par de time na época</b> — consultor no mesmo time de serviços</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Consultor no mesmo time da CBRE nos cinco anos em que o Thomaz esteve lá — e depois sócio da VBI Real Estate por 14 anos, no mesmo mercado dele.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Consultor do mesmo time de serviços: cliente e mandato compartilhados no dia a dia.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>5 anos e 1 mês juntos na CBRE, abr/2000–mai/2005, quando ele era gerente de Industrial &amp; Logistics Services.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Shortlist · 4886 LOG Commercial Properties, 4455 RBR Asset Management · originado por André Behs e Luiz Gustavo Mariano.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>O perfil não mostra cargo atual: o topo aponta Riviera Real Estate, sem data. Confirmar o que ele faz hoje. Em compensação, é quem tem a relação mais forte com a Flow desta lista — chegou à Shortlist do CIO da LOG.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Consultant (abr/2000–mai/2005)</p>
+   <p><b>Situação:</b> Não está na Goodman — ex-colega, fala com liberdade mas de fora</p>
+   <p><b>Validação de 24/ago/2026:</b> Confirmado-cargo_mudou · sem cargo atual visível; topo do perfil aponta Riviera Real Estate. Histórico: Sócio na VBI Real Estate mai/2010–nov/2024, antes Cyrela, CCP, Walmart e CBRE (2000–2005). Localidade São Paulo, não Dallas</p>
+   <p><b>Recência:</b> relação de mais de 20 anos — o convívio entra no score multiplicado por 0.5</p>
+   <p><b>Pontos:</b> cadeia 24 · convívio 6.6 · senioridade
+      15 · Flow 17 · acesso 6 = <b>63.5</b></p>
+  </details>
+ </div>
+</article><article class="ch a" id="martin-andres-jaco" data-bloco="CBRE">
+ <div class="idcol">
+  <span class="av fb"><i>MJ</i></span>
+  <div class="pos">3<em>na fila</em></div>
+  <div class="bd">B<em>61.1</em><span class="meter"><i style="width:61%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/martin-andres-jaco-b96b12a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/497190" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Martin Andres Jaco <span class="chip">ex-CBRE (1998–2006)</span></h3>
+  <p class="role">Sócio Fundador · BGR Asset Management · São Paulo, Brasil</p>
+  <p class="rel"><b>Um degrau acima dele na época</b> — diretoria de investimento, com a agência industrial servindo os deals</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Era o diretor de investimento da CBRE enquanto o Thomaz cuidava de industrial e logística: os dois lados do mesmo negócio. Foi CEO da BR Properties até dez/2023 e hoje é sócio fundador da BGR.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Diretor de investimento e gerente de industrial na mesma casa: o deal dele dependia do laudo e do inquilino que o time do Thomaz trazia.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>8 anos juntos na CBRE, fev/1998–fev/2006, quando ele era gerente de Industrial &amp; Logistics Services.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4455 RBR Asset Management · originado por Luiz Gustavo Mariano.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Relação de 20 anos atrás; hoje é sócio de uma asset — apresenta como par de mercado, não como gente de casa.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Investment Director (fev/1998–fev/2006)</p>
+   <p><b>Situação:</b> Não está na Goodman — ex-colega, fala com liberdade mas de fora</p>
+   <p><b>Validação de 24/ago/2026:</b> Confirmado · Sócio Fundador da BGR Asset Management desde jan/2024; foi CEO da BR Properties até dez/2023; também presidente do conselho da Confederação Brasileira de Rugby</p>
+   <p><b>Recência:</b> relação de mais de 20 anos — o convívio entra no score multiplicado por 0.5</p>
+   <p><b>Pontos:</b> cadeia 30 · convívio 8.0 · senioridade
+      15 · Flow 7 · acesso 6 = <b>61.1</b></p>
+  </details>
+ </div>
+</article><article class="ch aplus" id="gustavo-fonseca" data-bloco="Goodman">
+ <div class="idcol">
+  <button type="button" class="av zoom" data-full="https://storage.googleapis.com/ms-files/production/persons/original/37e1032ba57e40cda38e3f66b5cec8df.png" data-nome="Gustavo Fonseca" title="Clique para ampliar a foto" aria-label="Ampliar foto de Gustavo Fonseca"><img src="https://storage.googleapis.com/ms-files/production/persons/original/37e1032ba57e40cda38e3f66b5cec8df.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('fb');this.parentNode.classList.remove('zoom');this.remove()"><i>GF</i></button>
+  <div class="pos">4<em>na fila</em></div>
+  <div class="bd">B<em>60.5</em><span class="meter"><i style="width:60%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/gustavopommot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/244049005490" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Gustavo Fonseca <span class="chip in">Goodman hoje</span></h3>
+  <p class="role">Development · Goodman · São Paulo, Brasil</p>
+  <p class="rel"><b>N-1 provável</b> — desenvolvimento é exatamente o que ele veio dirigir (inferido do título e do tamanho do time no Brasil)</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Desenvolvimento: decide qual terreno virar galpão e a que retorno — o núcleo do que o Thomaz assumiu.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Reporta direto a ele: pipeline de aquisição e aprovação de projeto passam pela mesa dele toda semana.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>Estão na Goodman juntos há 2 meses, desde que ele assumiu como CEO em jul/2026 (na Goodman desde fev/2025).</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Entrevista · 4519 Vila 11, 4783 TQC Engenharia · originado por Igor Schultz e Brunna Baggio Garcia Silveira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Entrou na Goodman em fev/2025 e ele chegou em jul/2026: relação nova, de trabalho, não de história. No perfil o cargo aparece só como &quot;Development&quot; — o CRM tem &quot;Investment &amp; Development&quot;.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Development · Goodman (jul/2026–o momento)</p>
+   <p><b>Situação:</b> Na Goodman hoje, com ele na cadeira de CEO</p>
+   <p><b>Validação de 24/ago/2026:</b> Confirmado · Goodman desde fev/2025, cargo &quot;Development&quot;; headline de diretor (novos negócios, desenvolvimento, engenharia, operações)</p>
+   <p><b>Recência:</b> relação viva (últimos 3 anos) — o convívio entra no score multiplicado por 1.0</p>
+   <p><b>Pontos:</b> cadeia 36 · convívio 0.3 · senioridade
+      9 · Flow 12 · acesso 8 = <b>60.5</b></p>
+  </details>
+ </div>
+</article><article class="ch a" id="ricardo-antoneli" data-bloco="CBRE">
+ <div class="idcol">
+  <button type="button" class="av zoom" data-full="https://storage.googleapis.com/ms-files/production/persons/original/0d3b968716e045808fe419c08f3382f5.png" data-nome="Ricardo Antoneli" title="Clique para ampliar a foto" aria-label="Ampliar foto de Ricardo Antoneli"><img src="https://storage.googleapis.com/ms-files/production/persons/original/0d3b968716e045808fe419c08f3382f5.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('fb');this.parentNode.classList.remove('zoom');this.remove()"><i>RA</i></button>
+  <div class="pos">5<em>na fila</em></div>
+  <div class="bd">B<em>60.4</em><span class="meter"><i style="width:60%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/ricardo-antoneli-b64b2a107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/244056665349" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Ricardo Antoneli <span class="chip">ex-CBRE (1998–2006)</span></h3>
+  <p class="role">Managing Director, Real Estate · Ares Management · São Paulo, Brasil</p>
+  <p class="rel"><b>Par de time na época</b> — tenant representation, o outro lado da mesa industrial dele</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Fazia representação de inquilino na CBRE enquanto o Thomaz atendia industrial e logística: os dois lados da mesma locação. Hoje é Managing Director de Real Estate da Ares.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Corretor de inquilino conversando com quem tinha o galpão: mandato, proposta e fechamento passavam entre as duas mesas.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>3 anos e 9 meses juntos na CBRE, dez/1999–set/2003, quando ele era gerente de Industrial &amp; Logistics Services.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Entrevista · 4455 RBR Asset Management, 4886 LOG Commercial Properties · originado por Luiz Gustavo Mariano e André Behs.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>A validação corrigiu o cadastro: saiu da GLP Capital Partners em fev/2025 e está na Ares Management, que comprou parte do negócio internacional da GLP CP. Segue no mesmo mercado que a Goodman — bom acesso, assunto sensível.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Senior Consultant — tenant representation e leasing (dez/1999–set/2003)</p>
+   <p><b>Situação:</b> Não está na Goodman — ex-colega, fala com liberdade mas de fora</p>
+   <p><b>Validação de 24/ago/2026:</b> Saiu · era CIO da GLP Capital Partners (fev/2023–fev/2025); hoje Managing Director, Real Estate na Ares Management desde fev/2025</p>
+   <p><b>Recência:</b> relação de mais de 20 anos — o convívio entra no score multiplicado por 0.5</p>
+   <p><b>Pontos:</b> cadeia 30 · convívio 5.2 · senioridade
+      12 · Flow 12 · acesso 6 = <b>60.4</b></p>
+  </details>
+ </div>
+</article><article class="ch a" id="marcelo-carletti" data-bloco="CBRE">
+ <div class="idcol">
+  <button type="button" class="av zoom" data-full="https://storage.googleapis.com/ms-files/production/persons/original/0de9b1d6e2184472bb569c0c99b7f77d.png" data-nome="Marcelo Carletti" title="Clique para ampliar a foto" aria-label="Ampliar foto de Marcelo Carletti"><img src="https://storage.googleapis.com/ms-files/production/persons/original/0de9b1d6e2184472bb569c0c99b7f77d.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('fb');this.parentNode.classList.remove('zoom');this.remove()"><i>MC</i></button>
+  <div class="pos">6<em>na fila</em></div>
+  <div class="bd">B<em>58.5</em><span class="meter"><i style="width:58%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/marcelo-carletti-093658b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/207461130650" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Marcelo Carletti <span class="chip">ex-CBRE (1998–2006)</span></h3>
+  <p class="role">Partner &amp; Co-Head of Real Estate · SPX Capital · São Paulo, Brasil</p>
+  <p class="rel"><b>Par de time na época</b> — consultor sênior no mesmo andar de serviços corporativos</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Consultor sênior no mesmo time de serviços da CBRE; hoje é sócio e co-head de real estate da SPX, um par de mercado do Thomaz.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Mesmo nível, mesmo time de serviços: dividiam cliente, mandato e comissão no dia a dia.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>5 anos e 9 meses juntos na CBRE, jan/2000–out/2005, quando ele era gerente de Industrial &amp; Logistics Services.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4886 LOG Commercial Properties, 869 VBI Real Estate (+1) · originado por André Behs, Saulo dos Santos e Luiz Gustavo Mariano.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Sem vínculo atual com a Goodman: é relação de mercado, com quase 20 anos de estrada.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Senior Consultant (jan/2000–out/2005)</p>
+   <p><b>Situação:</b> Não está na Goodman — ex-colega, fala com liberdade mas de fora</p>
+   <p><b>Validação de 24/ago/2026:</b> Confirmado-cargo_mudou · Partner &amp; Co-Head of Real Estate na SPX Capital desde mar/2024 (o CRM tinha &quot;Partner - Real Estate&quot;); mantém Partner na JV SPX SYN desde abr/2021</p>
+   <p><b>Recência:</b> relação de mais de 20 anos — o convívio entra no score multiplicado por 0.5</p>
+   <p><b>Pontos:</b> cadeia 28 · convívio 7.2 · senioridade
+      15 · Flow 7 · acesso 6 = <b>58.5</b></p>
+  </details>
+ </div>
+</article><article class="ch a" id="luiz-constantino-dinhani" data-bloco="CBRE">
+ <div class="idcol">
+  <span class="av fb"><i>LD</i></span>
+  <div class="pos">7<em>na fila</em></div>
+  <div class="bd">B<em>58.3</em><span class="meter"><i style="width:58%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/luiz-constantino-dinhani-mrics-1a415a10" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/244037108573" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Luiz Constantino Dinhani <span class="chip">ex-CBRE (1998–2006)</span></h3>
+  <p class="role">Sócio-Diretor · Expertisemais · São Paulo, Brasil</p>
+  <p class="rel"><b>Mesma cadeira, um passo antes</b> — gerência industrial da CBRE, a área que o Thomaz assumiu depois</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Era o gerente de industrial da CBRE quando o Thomaz começou ali: mesma carteira, mesmo tipo de cliente.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Gerência industrial imediatamente anterior à dele: passagem de carteira e formação técnica na mesma área.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos e 6 meses juntos na CBRE, fev/1998–ago/2000, quando ele era gerente de Industrial &amp; Logistics Services.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 869 VBI Real Estate · originado por Saulo dos Santos.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Convivência antiga e de dois anos e meio; hoje toca uma consultoria pequena, o que limita o peso do pedido.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Industrial Manager (fev/1998–ago/2000)</p>
+   <p><b>Situação:</b> Não está na Goodman — ex-colega, fala com liberdade mas de fora</p>
+   <p><b>Validação de 24/ago/2026:</b> Confirmado · Sócio-Diretor da Expertisemais desde jan/2019, atuando em administração judicial</p>
+   <p><b>Recência:</b> relação de mais de 20 anos — o convívio entra no score multiplicado por 0.5</p>
+   <p><b>Pontos:</b> cadeia 32 · convívio 4.0 · senioridade
+      15 · Flow 6 · acesso 6 = <b>58.3</b></p>
+  </details>
+ </div>
+</article><article class="ch aplus" id="tamara-mereb" data-bloco="Goodman">
+ <div class="idcol">
+  <button type="button" class="av zoom" data-full="https://storage.googleapis.com/ms-files/staging/persons/original/f75c1bec5d164db9a268e681586fbed8.png" data-nome="Tamara Mereb" title="Clique para ampliar a foto" aria-label="Ampliar foto de Tamara Mereb"><img src="https://storage.googleapis.com/ms-files/staging/persons/original/f75c1bec5d164db9a268e681586fbed8.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('fb');this.parentNode.classList.remove('zoom');this.remove()"><i>TM</i></button>
+  <div class="pos">8<em>na fila</em></div>
+  <div class="bd">B<em>57.7</em><span class="meter"><i style="width:58%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/tamara-mereb-321670a2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/244036797012" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Tamara Mereb <span class="chip in">Goodman hoje</span></h3>
+  <p class="role">Asset Management &amp; Transactions Director · Goodman · São Paulo, Brasil</p>
+  <p class="rel"><b>N-1 provável</b> — diretoria de asset management e transações, dentro do que ele veio dirigir (inferido: time enxuto no Brasil)</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Asset management e transações: é ela que cuida da carteira em operação e das compras e vendas — o resultado que ele responde.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Diretoria de linha reportando a ele: performance da carteira e cada transação passam pela mesa dele.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>Estão na Goodman juntos há 2 meses, desde que ele assumiu como CEO em jul/2026 (na Goodman desde set/2017).</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4275 TQC Engenharia · originado por Brunna Baggio Garcia Silveira.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Nove anos de Goodman, mas dois meses com ele. Atualizar o CRM: subiu de Manager a Director em mai/2025.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Asset Management &amp; Transactions Director · Goodman (jul/2026–o momento)</p>
+   <p><b>Situação:</b> Na Goodman hoje, com ele na cadeira de CEO</p>
+   <p><b>Validação de 24/ago/2026:</b> Confirmado-cargo_mudou · Goodman desde set/2017; Business Development &amp; Investment Manager até set/2023, Asset &amp; Property Management Director até mai/2025, cargo atual desde mai/2025</p>
+   <p><b>Recência:</b> relação viva (últimos 3 anos) — o convívio entra no score multiplicado por 1.0</p>
+   <p><b>Pontos:</b> cadeia 36 · convívio 0.3 · senioridade
+      12 · Flow 6 · acesso 8 = <b>57.7</b></p>
+  </details>
+ </div>
+</article><article class="ch a" id="marcio-rocha" data-bloco="RB Capital / Macquarie">
+ <div class="idcol">
+  <span class="av fb"><i>MR</i></span>
+  <div class="pos">9<em>na fila</em></div>
+  <div class="bd">B<em>56.9</em><span class="meter"><i style="width:57%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/marcio-rocha-14949720" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/244040548123" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Marcio Rocha <span class="chip">ex-RB Capital / Macquarie (2017–2019)</span></h3>
+  <p class="role">Sócio | Investimentos Imobiliários · WHG · São Paulo, Brasil</p>
+  <p class="rel"><b>Par de sociedade na época</b> — managing partner da casa gestora da JV</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Sócio-gestor da RB Capital na época da JV e hoje sócio de investimentos imobiliários da WHG: mesmo assunto, outra mesa.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Comitê de investimento da casa gestora: a decisão de capital do veículo passava pelos dois.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos juntos na RB Capital, jan/2017–jan/2019, quando ele era CEO da JV de logística Macquarie Capital / RB Capital ORIX.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4455 RBR Asset Management · originado por Luiz Gustavo Mariano.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Não tem vínculo atual com a Goodman: é relação de sociedade passada.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Managing Partner da RB Capital (jan/2017–jan/2019)</p>
+   <p><b>Situação:</b> Não está na Goodman — ex-colega, fala com liberdade mas de fora</p>
+   <p><b>Validação de 24/ago/2026:</b> Confirmado · Sócio de Investimentos Imobiliários da WHG desde fev/2021; antes Managing Partner na RB Capital (out/2010–fev/2021)</p>
+   <p><b>Recência:</b> relação recente (3 a 10 anos) — o convívio entra no score multiplicado por 0.85</p>
+   <p><b>Pontos:</b> cadeia 30 · convívio 3.4 · senioridade
+      15 · Flow 7 · acesso 6 = <b>56.9</b></p>
+  </details>
+ </div>
+</article><article class="ch aplus" id="marcio-kamiyama" data-bloco="Goodman">
+ <div class="idcol">
+  <span class="av fb"><i>MK</i></span>
+  <div class="pos">10<em>na fila</em></div>
+  <div class="bd">C<em>54.9</em><span class="meter"><i style="width:55%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/m%C3%A1rcio-kamiyama-23442422" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/244049313197" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Márcio Kamiyama <span class="chip in">Goodman hoje</span></h3>
+  <p class="role">Diretor de Engenharia · Goodman [DUPLICATA no CRM] · São Paulo, Brasil</p>
+  <p class="rel"><b>N-1 provável</b> — diretoria de engenharia entrega a obra do galpão (inferido)</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Engenharia é a entrega física: obra, prazo e custo do galpão que ele vendeu ao investidor.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Diretoria de linha: obra e capex passam por ele para o CEO do país.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>Estão na Goodman juntos há 2 meses, desde que ele assumiu como CEO em jul/2026 (na Goodman desde mar/2021).</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4391 Quinta da Baroneza · originado por Henrique Guitti.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Dois meses com ele. O registro do CRM está duplicado (&quot;Goodman [DUPLICATA]&quot;) — mesclar antes de acionar.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Diretor de Engenharia · Goodman (jul/2026–o momento)</p>
+   <p><b>Situação:</b> Na Goodman hoje, com ele na cadeira de CEO</p>
+   <p><b>Validação de 24/ago/2026:</b> Confirmado · Goodman desde mar/2021 (data que faltava no CRM); antes Construction Management Director na Hines do Brasil (2000–2021)</p>
+   <p><b>Recência:</b> relação viva (últimos 3 anos) — o convívio entra no score multiplicado por 1.0</p>
+   <p><b>Pontos:</b> cadeia 33 · convívio 0.3 · senioridade
+      12 · Flow 6 · acesso 8 = <b>54.9</b></p>
+  </details>
+ </div>
+</article><article class="ch a" id="thiago-lopes-lima" data-bloco="RB Capital / Macquarie">
+ <div class="idcol">
+  <span class="av fb"><i>TL</i></span>
+  <div class="pos">11<em>na fila</em></div>
+  <div class="bd">C<em>51.3</em><span class="meter"><i style="width:51%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/thiago-lopes-lima-2143612a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Thiago Lopes Lima <span class="chip">ex-RB Capital / Macquarie (2017–2019)</span></h3>
+  <p class="role">Managing Partner da RB Capital · São Paulo, Brasil</p>
+  <p class="rel"><b>Par de sociedade na época</b> — managing partner da casa gestora da JV</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Era managing partner da RB Capital nos anos da JV de logística.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Sócio da casa gestora: comitê e alocação de capital do veículo que ele dirigia. Sem perfil válido para acionar hoje.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>2 anos juntos na RB Capital, jan/2017–jan/2019, quando ele era CEO da JV de logística Macquarie Capital / RB Capital ORIX.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4420 Newave Energia · originado por Bernardo Cavour.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>A URL do CRM devolve 404 no LinkedIn: o perfil não existe mais nesse endereço. Reencontrar a pessoa antes de qualquer contato — e atenção, há vários &quot;Thiago Lima&quot; na base.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Managing Partner da RB Capital (jan/2017–jan/2019)</p>
+   <p><b>Situação:</b> URL do CRM não existe mais — reencontrar o perfil antes de acionar</p>
+   <p><b>Validação de 24/ago/2026:</b> LinkedIn inválido — URL não existe · o slug devolve 404 no LinkedIn em duas tentativas</p>
+   <p><b>Recência:</b> relação recente (3 a 10 anos) — o convívio entra no score multiplicado por 0.85</p>
+   <p><b>Pontos:</b> cadeia 28 · convívio 3.4 · senioridade
+      15 · Flow 7 · acesso 2 = <b>51.3</b></p>
+  </details>
+ </div>
+</article><article class="ch a" id="caio-teles" data-bloco="CBRE">
+ <div class="idcol">
+  <span class="av fb"><i>CT</i></span>
+  <div class="pos">12<em>na fila</em></div>
+  <div class="bd">C<em>48.8</em><span class="meter"><i style="width:49%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/caio-teles-623783106" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/244062168119" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Caio Teles <span class="chip">ex-CBRE (1998–2006)</span></h3>
+  <p class="role">Diretor de Desenvolvimento e Gestão Imobiliária · Iguatemi · São Paulo, Brasil</p>
+  <p class="rel"><b>Mesmo time, nível pleno na época</b> — industrial services, a área dele</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Trabalhou em industrial services na CBRE Brasil, o time do Thomaz; hoje é diretor de desenvolvimento do Iguatemi.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Dentro do mesmo time de industrial services: ele como gerente, o Caio na execução do mandato.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>3 anos e 2 meses juntos na CBRE, out/2000–dez/2003, quando ele era gerente de Industrial &amp; Logistics Services.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Parou no Mapeamento · 1025 Even, 1017 Even · originado por Igor Schultz.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>A Flow só fez Mapeamento: não há relação construída para puxar o assunto.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Consultor Pleno — Industrial Services (out/2000–dez/2003)</p>
+   <p><b>Situação:</b> Não está na Goodman — ex-colega, fala com liberdade mas de fora</p>
+   <p><b>Validação de 24/ago/2026:</b> Confirmado · Diretor de Desenvolvimento e Gestão Imobiliária no Iguatemi desde ago/2023 (6 anos e 6 meses de casa)</p>
+   <p><b>Recência:</b> relação de mais de 20 anos — o convívio entra no score multiplicado por 0.5</p>
+   <p><b>Pontos:</b> cadeia 26 · convívio 4.7 · senioridade
+      12 · Flow 4 · acesso 6 = <b>48.8</b></p>
+  </details>
+ </div>
+</article><article class="ch aplus" id="luis-ceccon" data-bloco="Goodman">
+ <div class="idcol">
+  <span class="av fb"><i>LC</i></span>
+  <div class="pos">17<em>na fila</em></div>
+  <div class="bd">C<em>41.9</em><span class="meter"><i style="width:42%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/luisceccon" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/244063449876" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Luis Ceccon <span class="chip in">Goodman hoje</span></h3>
+  <p class="role">Regional Director · Goodman · Miami / Flórida, Estados Unidos</p>
+  <p class="rel"><b>Lateral</b> — diretoria regional na Flórida, fora do P&amp;L brasileiro</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Mesma casa, outra geografia: dirige a região da Flórida, não a operação brasileira. São 13 anos e 8 meses de Goodman.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Colega de grupo, sem relação de reporte com ele — cruzam em fórum regional.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>Estão na Goodman juntos há 2 meses, desde que ele assumiu como CEO em jul/2026 (na Goodman desde jan/2018).</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 869 VBI Real Estate, 4455 RBR Asset Management · originado por Saulo dos Santos e Luiz Gustavo Mariano.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Está nos Estados Unidos desde 2018: apresenta e fala da casa, mas não convive com ele no dia a dia.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Regional Director · Goodman (jul/2026–o momento)</p>
+   <p><b>Situação:</b> Na Goodman hoje, com ele na cadeira de CEO</p>
+   <p><b>Validação de 24/ago/2026:</b> Confirmado · Regional Director na Goodman desde 2018 (mês não visível), Miami-Fort Lauderdale; 13 anos e 8 meses de Goodman</p>
+   <p><b>Recência:</b> relação viva (últimos 3 anos) — o convívio entra no score multiplicado por 1.0</p>
+   <p><b>Pontos:</b> cadeia 18 · convívio 0.3 · senioridade
+      12 · Flow 7 · acesso 8 = <b>41.9</b></p>
+  </details>
+ </div>
+</article><article class="ch aplus" id="daniel-ruman" data-bloco="Goodman">
+ <div class="idcol">
+  <span class="av fb"><i>DR</i></span>
+  <div class="pos">19<em>na fila</em></div>
+  <div class="bd">D<em>38.9</em><span class="meter"><i style="width:39%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/daniel-ruman-07489662" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/244059306558" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Daniel Ruman <span class="chip out">saiu da Goodman</span></h3>
+  <p class="role">Business Development · Indusvest · São Paulo, Brasil</p>
+  <p class="rel"><b>Ex-Goodman</b> — foi desenvolvimento e comercial do país por 13 anos, hoje está na Indusvest</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Foram 13 anos de Goodman em desenvolvimento e comercial: conhece a carteira que o Thomaz herdou melhor do que quase todo mundo. Mas já saiu.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Nenhum canal interno hoje. Vale como fonte sobre a casa e a carteira, não como quem faz a apresentação.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>Não confirmado: a validação mostrou que ele saiu da Goodman, sem data visível no perfil. Se saiu antes de jul/2026, nunca trabalhou com ele.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4275 TQC Engenharia, 869 VBI Real Estate · originado por Brunna Baggio Garcia Silveira e Saulo dos Santos.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>A validação derrubou o cadastro: não está mais na Goodman, está na Indusvest. A data de saída não aparece no perfil — pode nunca ter cruzado com o Thomaz.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Business Development · Goodman (jul/2026–o momento)</p>
+   <p><b>Situação:</b> Não está na Goodman — ex-colega, fala com liberdade mas de fora</p>
+   <p><b>Validação de 24/ago/2026:</b> Saiu · hoje Business Development na Indusvest; a seção de experiência não carregou, sem data de saída da Goodman</p>
+   <p><b>Recência:</b> relação viva (últimos 3 anos) — o convívio entra no score multiplicado por 1.0</p>
+   <p><b>Pontos:</b> cadeia 24 · convívio 0.0 · senioridade
+      6 · Flow 6 · acesso 6 = <b>38.9</b></p>
+  </details>
+ </div>
+</article><article class="ch aplus" id="camila-fujihara-borrego" data-bloco="Goodman">
+ <div class="idcol">
+  <span class="av fb"><i>CB</i></span>
+  <div class="pos">21<em>na fila</em></div>
+  <div class="bd">D<em>36.1</em><span class="meter"><i style="width:36%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/camila-fujihara-borrego" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a><a class="lnk hs" href="https://app.hubspot.com/contacts/19929829/record/0-1/244037725588" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.2 8.2V5.6a2 2 0 1 0-1.6 0v2.6a5.9 5.9 0 0 0-2.8 1.2L6.9 4.6a2.3 2.3 0 1 0-1 1.3l6.8 4.7a5.9 5.9 0 0 0 .1 6.6l-2 2a1.9 1.9 0 0 0-.6-.1 1.9 1.9 0 1 0 1.9 1.9c0-.2 0-.4-.1-.6l2-2a5.9 5.9 0 1 0 4.2-10.7zm-.8 8.9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> HubSpot</a></div>
+ </div>
+ <div class="body">
+  <h3>Camila Fujihara Borrego <span class="chip out">saiu da Goodman</span></h3>
+  <p class="role">Ano sabático / pausa de carreira · — (saiu da Goodman em mai/2025) · São Paulo, Brasil</p>
+  <p class="rel"><b>Ex-Goodman</b> — 9 anos e 10 meses de casa, em novos negócios, investimento e depois operações corporativas</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Dez anos de Goodman em novos negócios e investimento, depois operações corporativas: memória da casa. Mas saiu antes de ele chegar.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Nenhum. Saiu em mai/2025 e ele assumiu em jul/2026 — não se cruzaram na empresa.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>Zero: ela saiu da Goodman em mai/2025 e ele assumiu em jul/2026. Nunca trabalharam juntos.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Chegou à Prévia · 4275 TQC Engenharia, 4294 Ipiranga · originado por Brunna Baggio Garcia Silveira e Thiago Pimenta.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>Está em pausa de carreira e nunca conviveu com o Thomaz. O topo do perfil ainda mostra Goodman — foi o que enganou o CRM.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> Ano sabático / pausa de carreira · Goodman (jul/2026–o momento)</p>
+   <p><b>Situação:</b> Não está na Goodman — ex-colega, fala com liberdade mas de fora</p>
+   <p><b>Validação de 24/ago/2026:</b> Saiu · Goodman de jun/2016 a mai/2025 (9a10m); BD &amp; Investment Manager até ago/2024, depois Corporate Operations/Sustainability/Marketing Manager; hoje em ano sabático</p>
+   <p><b>Recência:</b> relação viva (últimos 3 anos) — o convívio entra no score multiplicado por 1.0</p>
+   <p><b>Pontos:</b> cadeia 20 · convívio 0.0 · senioridade
+      6 · Flow 7 · acesso 6 = <b>36.1</b></p>
+  </details>
+ </div>
+</article><article class="ch aplus" id="simone-barbosa-vasconcelos" data-bloco="Goodman">
+ <div class="idcol">
+  <button type="button" class="av zoom" data-full="https://storage.googleapis.com/ms-files/production/persons/original/e4937115b13348c8b8cde28c4a1ee60d.png" data-nome="Simone Barbosa Vasconcelos" title="Clique para ampliar a foto" aria-label="Ampliar foto de Simone Barbosa Vasconcelos"><img src="https://storage.googleapis.com/ms-files/production/persons/original/e4937115b13348c8b8cde28c4a1ee60d.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('fb');this.parentNode.classList.remove('zoom');this.remove()"><i>SV</i></button>
+  <div class="pos">24<em>na fila</em></div>
+  <div class="bd">D<em>34.3</em><span class="meter"><i style="width:34%"></i></span></div>
+  <div class="links"><a class="lnk li" href="https://www.linkedin.com/in/simone-barbosa-vasconcelos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></div>
+ </div>
+ <div class="body">
+  <h3>Simone Barbosa Vasconcelos <span class="chip out">saiu da Goodman</span></h3>
+  <p class="role">CFO · Vopak · São Paulo, Brasil</p>
+  <p class="rel"><b>Ex-Goodman</b> — foi a controladoria da operação brasileira; hoje é CFO na Vopak</p>
+  <dl class="facts">
+   <div class="fact"><dt>Por que</dt><dd>Foi a controladoria da Goodman no Brasil por alguns anos; hoje é CFO da Vopak, fora da casa.</dd></div>
+   <div class="fact"><dt>Canal</dt><dd>Nenhum canal interno hoje. Como ex-controladoria, conhece o número da operação, não a agenda dele.</dd></div>
+   <div class="fact"><dt>Juntos</dt><dd>Não confirmado: saiu da Goodman sem data visível no perfil. Se saiu antes de jul/2026, não trabalhou com ele.</dd></div>
+   <div class="fact flow"><dt>Flow</dt><dd>Parou no Mapeamento · 529 Yusen Logistics · originado por Igor Schultz.</dd></div>
+   <div class="fact warn"><dt>Ressalva</dt><dd>A validação derrubou o cadastro: está na Vopak, não na Goodman. E a Flow só fez Mapeamento com ela.</dd></div>
+  </dl>
+  <details class="more"><summary>Histórico e pontuação</summary>
+   <p><b>Cargos:</b> CFO · Goodman (jul/2026–o momento)</p>
+   <p><b>Situação:</b> Não está na Goodman — ex-colega, fala com liberdade mas de fora</p>
+   <p><b>Validação de 24/ago/2026:</b> Saiu · hoje CFO na Vopak; a seção de experiência não carregou, sem data de saída da Goodman</p>
+   <p><b>Recência:</b> relação viva (últimos 3 anos) — o convívio entra no score multiplicado por 1.0</p>
+   <p><b>Pontos:</b> cadeia 12 · convívio 0.0 · senioridade
+      15 · Flow 4 · acesso 6 = <b>34.3</b></p>
+  </details>
+ </div>
+</article>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+ <button class="x" type="button" id="lbx">Fechar ✕</button>
+ <figure><img id="lbi" src="" alt=""><figcaption id="lbc"></figcaption></figure>
+</div>
+<div class="notes"><ul>
+<li><b>Linha de reporte é inferência.</b> A Goodman no Brasil é um time pequeno e o organograma não é
+público: o nível na cadeia é a melhor leitura possível de fora, não um fato confirmado.</li>
+<li><b>Lista validada perfil por perfil no LinkedIn em 24/ago/2026</b> — as 16 pessoas desta página foram
+abertas no navegador, uma a uma. Cargo, empresa e datas abaixo são o que o perfil mostrava nessa data.</li>
+<li><b>Convívio é oportunidade de contato, não relação.</b> E ele assumiu a Goodman em jul/2026 — quem
+está lá dentro tem acesso de rotina, mas dois meses de história com ele.</li>
+<li>O score soma cadeia de reporte (0–38), convívio em anos com peso de recência (0–27), senioridade
+de hoje (0–15), etapa no funil da Flow (0–20) e acessibilidade (0–8), normalizados para 100.</li>
+</ul></div>
+<footer>Flow EF Intelligence · 24/ago/2026 · view BI_VIWES.c2c + PERSONS_EXPERIENCES + perfis do LinkedIn</footer>
+</div>
+<script>
+var q=document.getElementById('q'),count=document.getElementById('count');
+var pills=[].slice.call(document.querySelectorAll('.pill[data-f]')),chs=[].slice.call(document.querySelectorAll('.ch'));
+chs.forEach(function(c){c.dataset.s=c.innerText.toLowerCase()});
+function apply(){var v=q.value.toLowerCase().trim();
+ var b=pills.filter(function(p){return p.getAttribute('aria-pressed')==='true'}).map(function(p){return p.dataset.f});
+ var n=0;chs.forEach(function(c){
+  var f=c.dataset.bloco;
+  var ok=(v===''||c.dataset.s.indexOf(v)>-1)&&(b.length===0||b.indexOf(f)>-1);
+  c.classList.toggle('hide',!ok);if(ok)n++});
+ count.textContent=n+(n===1?' canal':' canais')}
+q.addEventListener('input',apply);
+var lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+function abrir(b){lbi.src=b.dataset.full;lbi.alt='Foto de '+b.dataset.nome;lbc.textContent=b.dataset.nome;lb.classList.add('on')}
+function fechar(){lb.classList.remove('on');lbi.src=''}
+[].slice.call(document.querySelectorAll('.av.zoom')).forEach(function(b){
+ b.addEventListener('click',function(){abrir(b)})});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.id==='lbx')fechar()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar()});
+pills.forEach(function(p){p.addEventListener('click',function(){
+ p.setAttribute('aria-pressed',p.getAttribute('aria-pressed')==='true'?'false':'true');apply()})});
+</script></body></html>
